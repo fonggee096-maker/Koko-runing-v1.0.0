@@ -1,0 +1,65 @@
+{
+  "package_version": "1.0.0",
+  "package_type": "user_live_delivery_package",
+  "intended_recipient": "shirley_lao_fang_acceptance",
+  "mode": "live",
+  "dry_run": false,
+  "blocked": false,
+  "status": "completed",
+  "live_network_called": true,
+  "live_business_actions_executed": true,
+  "live_collection_result": "completed",
+  "amazon_sample_count": 5,
+  "sample_limit": 5,
+  "dianxiaomi_handoff_payload": "out/dianxiaomi_handoff_payload.json",
+  "scene6_collection_queue": "out/koko_scene6_collection_queue.json",
+  "scene6_preconfirm_result": "out/koko_scene6_preconfirm_result.json",
+  "scene6_preconfirm_report": "out/koko_scene6_preconfirm_report.md",
+  "webui_entrypoint": "webui/review_workbench.html",
+  "webui_server": "scripts/koko_review_webui_server.py",
+  "webui_readme": "webui/README.md",
+  "webui_approval_state": "out/koko_review_approval_state.json",
+  "webui_selected_collection_queue": "out/koko_review_selected_collection_queue.json",
+  "source_result_path": "out/koko_v100_live_value_loop_result.json",
+  "source_report_path": "out/koko_v100_live_value_loop_report.md",
+  "recommended_collection": [],
+  "reference_only": [
+    {
+      "source_product_id": "601102330899317",
+      "listing_policy": "reference_only",
+      "queue_eligible": false
+    }
+  ],
+  "blockers": [],
+  "user_action_required": [
+    "进入下一步：用户可读交付收口，整理 Koko Running v1.0.0 live 交付结论、边界和后续优化项。"
+  ],
+  "secret_values_printed": false,
+  "acceptance_boundary": {
+    "temu_reference_only": true,
+    "no_publish": true,
+    "no_secret_values": true,
+    "shirley_final_judgment_required": true,
+    "live_collection_completed": true,
+    "test_collection_items_cleaned_up_by_user": true
+  },
+  "dianxiaomi_handoff": "completed",
+  "scene6_confirmed_live_result": "out/koko_scene6_confirmed_live_result.json",
+  "scene6_confirmed_live_report": "out/koko_scene6_confirmed_live_report.md",
+  "confirmed_live_summary": {
+    "selected_count": 6,
+    "processed_count": 6,
+    "collection_attempted": true,
+    "publish_attempted": false,
+    "all_items_ok": true,
+    "alerts_count": 0
+  },
+  "dianxiaomi_visibility_verification": {
+    "method": "user_observed_manual_confirmation_then_manual_cleanup",
+    "confirmed_by": "老方",
+    "result": "visible_confirmed_by_user_then_deleted_by_user",
+    "publish_attempted": false,
+    "current_dianxiaomi_state": "test_collection_items_deleted_by_user",
+    "note": "老方先确认“我看到了”，随后确认“我也已经把它们删了”。Shirley 不再做额外店小秘浏览器核验，避免多余操作。"
+  }
+}

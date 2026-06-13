@@ -1,0 +1,123 @@
+{
+  "package_version": "1.0.0",
+  "package_type": "user_delivery_package",
+  "intended_recipient": "end_user",
+  "delivery_purpose": "帮助用户验收一次 Koko Running 选品与货源决策闭环，判断哪些商品建议采集、哪些仅供参考、哪些应放弃。",
+  "delivery_boundary": {
+    "mode": "dry_run_offline_fixture",
+    "dry_run": true,
+    "offline_fixture": true,
+    "live_network_called": false,
+    "live_business_actions_executed": false,
+    "real_collection_executed": false,
+    "real_listing_published": false
+  },
+  "dry_run": true,
+  "live_network_called": false,
+  "live_business_actions_executed": false,
+  "source_result_path": "out/koko_v100_value_loop_result.json",
+  "source_report_path": "out/koko_v100_value_loop_report.md",
+  "user_facing_files": {
+    "readme": "user-delivery-package/README.md",
+    "delivery_report": "user-delivery-package/delivery_report.md",
+    "delivery_summary": "user-delivery-package/delivery_summary.md",
+    "user_acceptance_checklist": "user-delivery-package/acceptance_checklist.md",
+    "delivery_value_explanation": "user-delivery-package/product_value_story.md"
+  },
+  "user_task": {
+    "model": "高增长模型",
+    "category": "运动跑步腰包",
+    "exclusions": [
+      "玻璃",
+      "带电",
+      "液体",
+      "易碎"
+    ],
+    "target_action": "匹配 1688 货源并选择适合进入店小秘 dry-run queue 的商品"
+  },
+  "contact_sheets": [
+    "out/contact_sheets/amazon-run-v100-001_1688-koko-run-v100-001.svg",
+    "out/contact_sheets/amazon-run-v100-001-1688-koko-run-v100-neg-pack_1688-koko-run-v100-neg-pack.svg",
+    "out/contact_sheets/amazon-run-v100-001-1688-koko-run-v100-neg-armband_1688-koko-run-v100-neg-armband.svg",
+    "out/contact_sheets/amazon-run-v100-001-673765443659_673765443659.svg",
+    "out/contact_sheets/temu-run-v100-001_1688-koko-run-v100-001.svg"
+  ],
+  "recommended_collection": [
+    {
+      "source_product_id": "amazon-run-v100-001",
+      "source_platform": "amazon",
+      "supplier_candidate_id": "1688-koko-run-v100-001",
+      "decision": "pass",
+      "operational_judgment": "推荐采集",
+      "user_action": "可进入店小秘 dry-run queue；live 前需用户确认授权、风控和采集策略。",
+      "queue_eligible": true,
+      "contact_sheet_path": "out/contact_sheets/amazon-run-v100-001_1688-koko-run-v100-001.svg"
+    }
+  ],
+  "reference_only": [
+    {
+      "source_product_id": "temu-run-v100-001",
+      "source_platform": "temu",
+      "supplier_candidate_id": "1688-koko-run-v100-001",
+      "decision": "reference_only",
+      "listing_policy": "reference_only",
+      "operational_judgment": "仅供参考",
+      "user_action": "只用于趋势观察和交叉验证，不允许直接进入店小秘采集。",
+      "queue_eligible": false,
+      "contact_sheet_path": "out/contact_sheets/temu-run-v100-001_1688-koko-run-v100-001.svg"
+    }
+  ],
+  "rejected": [
+    {
+      "source_product_id": "amazon-run-v100-001-1688-koko-run-v100-neg-pack",
+      "source_platform": "amazon",
+      "supplier_candidate_id": "1688-koko-run-v100-neg-pack",
+      "decision": "reject",
+      "operational_judgment": "放弃",
+      "user_action": "不进入采集；非确定同款。",
+      "queue_eligible": false,
+      "contact_sheet_path": "out/contact_sheets/amazon-run-v100-001-1688-koko-run-v100-neg-pack_1688-koko-run-v100-neg-pack.svg"
+    },
+    {
+      "source_product_id": "amazon-run-v100-001-1688-koko-run-v100-neg-armband",
+      "source_platform": "amazon",
+      "supplier_candidate_id": "1688-koko-run-v100-neg-armband",
+      "decision": "reject",
+      "operational_judgment": "放弃",
+      "user_action": "不进入采集；结构和用途细节不满足 exact same-product gate。",
+      "queue_eligible": false,
+      "contact_sheet_path": "out/contact_sheets/amazon-run-v100-001-1688-koko-run-v100-neg-armband_1688-koko-run-v100-neg-armband.svg"
+    },
+    {
+      "source_product_id": "amazon-run-v100-001-673765443659",
+      "source_platform": "amazon",
+      "supplier_candidate_id": "673765443659",
+      "decision": "reject",
+      "operational_judgment": "放弃",
+      "user_action": "不进入采集；相近用途但非确定同款。",
+      "queue_eligible": false,
+      "contact_sheet_path": "out/contact_sheets/amazon-run-v100-001-673765443659_673765443659.svg"
+    }
+  ],
+  "queue_source_ids": [
+    "amazon-run-v100-001"
+  ],
+  "user_acceptance_status": {
+    "user_task_visible": "pass",
+    "recommended_collection_visible": "pass",
+    "reference_only_visible": "pass",
+    "reject_reasons_visible": "pass",
+    "next_user_confirmation_visible": "pass",
+    "delivery_boundary_visible": "pass"
+  },
+  "acceptance_status": {
+    "no_live_network": "pass",
+    "no_live_business_actions": "pass",
+    "temu_not_in_queue": "pass",
+    "amazon_pass_only_in_queue": "pass",
+    "negative_samples_rejected": "pass",
+    "contact_sheets_indexed": "pass",
+    "user_report_readable": "pass",
+    "sensitive_scan": "pass"
+  }
+}

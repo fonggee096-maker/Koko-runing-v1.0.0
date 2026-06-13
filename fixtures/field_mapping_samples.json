@@ -1,0 +1,261 @@
+{
+  "amazon_raw_english": {
+    "asin": "amazon-run-v100-001",
+    "parent_asin": "amazon-run-v100-parent",
+    "platform": "amazon",
+    "title": "Reflective running waist belt with phone pocket",
+    "mainImage": "https://example.invalid/koko/amazon-running-belt.jpg",
+    "product_url": "https://example.invalid/koko/amazon-running-belt",
+    "price": {
+      "amount": 24.99,
+      "currency": "USD"
+    },
+    "category": "Running Gear",
+    "identity_fingerprint": {
+      "product_type": "running waist belt phone holder",
+      "pack_count": 1,
+      "bundle_composition": "single running waist belt with integrated phone pocket",
+      "color_combination": "black body with silver reflective strip",
+      "shape_silhouette_structure": "slim horizontal waist belt, centered phone pocket, side elastic belt wings",
+      "closure_opening_mechanism": "top zipper phone-pocket opening plus waist buckle",
+      "accessories_straps_components": "adjustable waist strap, buckle, no detachable lanyard, no armband",
+      "phone_window_layout_geometry": "opaque front pocket, horizontal rectangular phone compartment, no clear touch window",
+      "brand_logo_ip_risk": "fixture private label text only; no visible third-party IP"
+    },
+    "monthly_sales": 55650,
+    "monthly_revenue": 1612180.5,
+    "rating": 4.6,
+    "review_count": 16198,
+    "fulfillment_method": "FBA",
+    "fba_fee": 7.18,
+    "category_major": "Sports & Outdoors",
+    "category_leaf": "Running Gear",
+    "brand": "Koko Fixture Brand",
+    "weight": 0.45,
+    "package_size": 12,
+    "has_aplus": true,
+    "potential_index": 82.0,
+    "seller_nationality": "US",
+    "listed_at": "2024-01-15"
+  },
+  "amazon_raw_chinese_keys": {
+    "商品ID": "amazon-run-v100-001",
+    "产品ASIN码": "amazon-run-v100-001",
+    "父级ASIN码": "amazon-run-v100-parent",
+    "平台": "amazon",
+    "标题": "Reflective running waist belt with phone pocket",
+    "图片": "https://example.invalid/koko/amazon-running-belt.jpg",
+    "主图": "https://example.invalid/koko/amazon-running-belt.jpg",
+    "商品链接": "https://example.invalid/koko/amazon-running-belt",
+    "价格": {
+      "amount": 24.99,
+      "currency": "USD"
+    },
+    "类目": "Running Gear",
+    "identity_fingerprint": {
+      "product_type": "running waist belt phone holder",
+      "pack_count": 1,
+      "bundle_composition": "single running waist belt with integrated phone pocket",
+      "color_combination": "black body with silver reflective strip",
+      "shape_silhouette_structure": "slim horizontal waist belt, centered phone pocket, side elastic belt wings",
+      "closure_opening_mechanism": "top zipper phone-pocket opening plus waist buckle",
+      "accessories_straps_components": "adjustable waist strap, buckle, no detachable lanyard, no armband",
+      "phone_window_layout_geometry": "opaque front pocket, horizontal rectangular phone compartment, no clear touch window",
+      "brand_logo_ip_risk": "fixture private label text only; no visible third-party IP"
+    },
+    "月销量": 55650,
+    "月销额": 1612180.5,
+    "星级": 4.6,
+    "评论数": 16198,
+    "发货方式": "FBA",
+    "FBA费用": 7.18,
+    "所属大类": "Sports & Outdoors",
+    "所属细分类目": "Running Gear",
+    "品牌": "Koko Fixture Brand",
+    "重量": 0.45,
+    "包装尺寸": 12,
+    "APlus": true,
+    "产品潜力指数": 82.0,
+    "卖家国籍": "US",
+    "上架时间": "2024-01-15"
+  },
+  "temu_raw_reference": {
+    "product_id": "temu-run-v100-001",
+    "ProductId": "temu-run-v100-001",
+    "platform": "temu",
+    "title": "Trend sample reflective running pouch",
+    "ProductName": "Trend sample reflective running pouch",
+    "image": "https://example.invalid/koko/temu-reference-pouch.jpg",
+    "Photo": "https://example.invalid/koko/temu-reference-pouch.jpg",
+    "product_url": "https://example.invalid/koko/temu-reference-pouch",
+    "price": {
+      "amount": 4.99,
+      "currency": "USD"
+    },
+    "Price": 4.99,
+    "ManagedType": "半托管",
+    "MonthlySaleCount": 12728,
+    "MonthlySaleAmount": 21764.88,
+    "MonthlySaleCountGrowth": 0.0,
+    "CumulativeSaleCount": 81000,
+    "Star": 4.7,
+    "ReviewCount": 163,
+    "SaleTime": "2025-10-01",
+    "BsrCategory": [
+      {
+        "Name": "Running Belts",
+        "NodeId": "koko-fixture-bsr"
+      }
+    ],
+    "Department": {
+      "Name": "Sports & Outdoors",
+      "NodeId": "koko-fixture-dept"
+    },
+    "BrandName": "SUOSDEY",
+    "StoreName": "",
+    "category": "Running Gear",
+    "days_since_listing": 24,
+    "shop_type": "full_managed",
+    "weekly_sales": 18,
+    "total_sales": 26,
+    "qualification_flags": {
+      "has_electrical_or_battery_risk": false,
+      "has_maternal_baby_risk": false,
+      "has_size_complexity_apparel_return_risk": false,
+      "is_functional_use_case_product": true,
+      "is_pure_aesthetic_product": false
+    }
+  },
+  "aliprice_reverse_lookup_match": {
+    "live_network_called": false,
+    "source_platform": "temu",
+    "tool": "aliprice_image_reverse_lookup",
+    "query_source_product_id": "temu-run-v100-001",
+    "amazon_exact_match": {
+      "asin": "amazon-run-v100-001",
+      "source_platform": "amazon",
+      "match_type": "exact_fixture",
+      "match_confidence": 0.96
+    }
+  },
+  "supplier_1688_raw": {
+    "rank": 1,
+    "offer_id": "1688-koko-run-v100-001",
+    "product_url": "https://detail.1688.com/offer/1688-koko-run-v100-001.html",
+    "image_url": "https://example.invalid/koko/1688-running-belt.jpg",
+    "title": "Reflective running belt phone holder",
+    "identity_fingerprint": {
+      "product_type": "running waist belt phone holder",
+      "pack_count": 1,
+      "bundle_composition": "single running waist belt with integrated phone pocket",
+      "color_combination": "black body with silver reflective strip",
+      "shape_silhouette_structure": "slim horizontal waist belt, centered phone pocket, side elastic belt wings",
+      "closure_opening_mechanism": "top zipper phone-pocket opening plus waist buckle",
+      "accessories_straps_components": "adjustable waist strap, buckle, no detachable lanyard, no armband",
+      "phone_window_layout_geometry": "opaque front pocket, horizontal rectangular phone compartment, no clear touch window",
+      "brand_logo_ip_risk": "fixture private label text only; no visible third-party IP"
+    },
+    "price": 20,
+    "moq": 2,
+    "province": "广东",
+    "city": "深圳",
+    "company_name": "Koko Fixture Factory",
+    "shop_url": "https://example.invalid/koko/factory",
+    "evidence_source": "1688_image_search_fixture"
+  },
+  "amazon_low_quality_scoring_sample": {
+    "asin": "amazon-run-v100-low-quality",
+    "platform": "amazon",
+    "title": "Generic running waist pouch with weak reviews",
+    "mainImage": "https://example.invalid/koko/amazon-low-quality.jpg",
+    "product_url": "https://example.invalid/koko/amazon-low-quality",
+    "price": {
+      "amount": 18.99,
+      "currency": "USD"
+    },
+    "category": "Running Gear",
+    "monthly_sales": 42,
+    "monthly_revenue": 797.58,
+    "rating": 3.2,
+    "review_count": 8,
+    "fulfillment_method": "FBM",
+    "fba_fee": 11.5,
+    "category_major": "Sports & Outdoors",
+    "category_leaf": "Running Gear",
+    "has_aplus": false,
+    "potential_index": -24.0
+  },
+  "exact_gate_negative_pack_count": {
+    "rank": 2,
+    "offer_id": "1688-koko-run-v100-neg-pack",
+    "product_url": "https://detail.1688.com/offer/1688-koko-run-v100-neg-pack.html",
+    "image_url": "https://example.invalid/koko/1688-running-belt-2pack.jpg",
+    "title": "Reflective running belt phone holder two pack",
+    "identity_fingerprint": {
+      "product_type": "running waist belt phone holder",
+      "pack_count": 2,
+      "bundle_composition": "two running waist belts bundled together",
+      "color_combination": "black body with silver reflective strip",
+      "shape_silhouette_structure": "slim horizontal waist belt, centered phone pocket, side elastic belt wings",
+      "closure_opening_mechanism": "top zipper phone-pocket opening plus waist buckle",
+      "accessories_straps_components": "two adjustable waist straps, two buckles",
+      "phone_window_layout_geometry": "opaque front pocket, horizontal rectangular phone compartment, no clear touch window",
+      "brand_logo_ip_risk": "no visible third-party IP"
+    },
+    "price": 35,
+    "moq": 2,
+    "evidence_source": "offline_exact_gate_negative_fixture"
+  },
+  "exact_gate_negative_structure_accessory": {
+    "rank": 3,
+    "offer_id": "1688-koko-run-v100-neg-armband",
+    "product_url": "https://detail.1688.com/offer/1688-koko-run-v100-neg-armband.html",
+    "image_url": "https://example.invalid/koko/1688-running-armband.jpg",
+    "title": "Reflective running phone armband with detachable strap",
+    "identity_fingerprint": {
+      "product_type": "running phone holder",
+      "pack_count": 1,
+      "bundle_composition": "single armband phone holder",
+      "color_combination": "black body with silver reflective strip",
+      "shape_silhouette_structure": "vertical armband pouch, not waist belt",
+      "closure_opening_mechanism": "hook-and-loop arm strap plus phone sleeve opening",
+      "accessories_straps_components": "detachable arm strap, no waist buckle",
+      "phone_window_layout_geometry": "clear vertical touch window",
+      "brand_logo_ip_risk": "no visible third-party IP"
+    },
+    "price": 18,
+    "moq": 2,
+    "evidence_source": "offline_exact_gate_negative_fixture"
+  },
+  "exact_gate_negative_b0btj68lsc_same_use_case": {
+    "rank": 4,
+    "offer_id": "673765443659",
+    "product_url": "https://detail.1688.com/offer/673765443659.html",
+    "image_url": "https://example.invalid/koko/1688-waterproof-phone-pouch.jpg",
+    "title": "Waterproof phone pouch dry bag with lanyard for beach running",
+    "user_reviewed_rejected_offer_urls": [
+      "https://detail.1688.com/offer/673765443659.html",
+      "https://detail.1688.com/offer/817147016871.html",
+      "https://detail.1688.com/offer/933954785549.html"
+    ],
+    "identity_fingerprint": {
+      "product_type": "waterproof phone pouch dry bag",
+      "pack_count": 1,
+      "bundle_composition": "single waterproof phone pouch with lanyard",
+      "color_combination": "clear front, black edge seal",
+      "shape_silhouette_structure": "flat hanging pouch, no waist belt wings",
+      "closure_opening_mechanism": "triple snap-lock waterproof seal",
+      "accessories_straps_components": "detachable neck lanyard, no waist buckle",
+      "phone_window_layout_geometry": "clear full-front phone window, vertical rectangle",
+      "brand_logo_ip_risk": "B0BTJ68LSC user-reviewed same-use-case fixture; no auto-pass"
+    },
+    "price": 9,
+    "moq": 10,
+    "evidence_source": "offline_user_reviewed_not_exact_match"
+  },
+  "invalid_missing_required_field": {
+    "platform": "amazon",
+    "title": "Missing image and product URL fixture",
+    "price": 12.34
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "koko_running.v1_0_0.temu_filter_rules",
+  "source_platform": "temu",
+  "listing_policy": "reference_only",
+  "collection_eligibility": "not_eligible",
+  "common_requirements": {
+    "shop_type": "full_managed",
+    "qualification_flags": {
+      "has_electrical_or_battery_risk": false,
+      "has_maternal_baby_risk": false,
+      "has_size_complexity_apparel_return_risk": false,
+      "is_functional_use_case_product": true,
+      "is_pure_aesthetic_product": false
+    }
+  },
+  "rules": [
+    {
+      "rule_id": "logic_1_new_1m",
+      "listing_age_days": {"min_exclusive": null, "max_inclusive": 30},
+      "sales_gate": {"weekly_sales_min": 15, "total_sales_min": 20}
+    },
+    {
+      "rule_id": "logic_2_new_2m",
+      "listing_age_days": {"min_exclusive": null, "max_inclusive": 60},
+      "sales_gate": {"weekly_sales_min": 25, "total_sales_min": 120}
+    },
+    {
+      "rule_id": "logic_3_new_3m",
+      "listing_age_days": {"min_exclusive": null, "max_inclusive": 90},
+      "sales_gate": {"weekly_sales_min": 35, "total_sales_min": 300}
+    },
+    {
+      "rule_id": "logic_4_mature_controlled_weekly_sales",
+      "listing_age_days": {"min_exclusive": 90, "max_inclusive": null},
+      "sales_gate": {"weekly_sales_min": 35, "weekly_sales_max_exclusive": 150}
+    }
+  ],
+  "output_policy": {
+    "passed_filter_effect": "reference_only_cross_validation",
+    "queue_eligibility": "never",
+    "dianxiaomi_collection": "not_eligible"
+  }
+}

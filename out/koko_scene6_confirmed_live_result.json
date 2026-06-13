@@ -1,0 +1,95 @@
+{
+  "schema_version": "koko_running.v1_0_0.scene6_dianxiaomi_live.v1",
+  "status": "completed",
+  "blocked_reason": "",
+  "stage": "scene6_dianxiaomi_live",
+  "entrypoint": "koko_owned_package_script",
+  "input_queue": "docs/koko-running/v1.0.0-product-package/out/koko_scene6_collection_queue.json",
+  "selected_count": 6,
+  "discarded_count": 6,
+  "collection_attempted": true,
+  "publish_attempted": false,
+  "processed_count": 6,
+  "item_results": [
+    {
+      "source_product_id": "B0C2YVTT41",
+      "product_url": "https://detail.1688.com/offer/682044908417.html",
+      "status": "ok",
+      "reason": "collect_submitted",
+      "alerts": [],
+      "publish_attempted": false
+    },
+    {
+      "source_product_id": "B0C2YVTT41",
+      "product_url": "https://detail.1688.com/offer/904731505816.html",
+      "status": "ok",
+      "reason": "collect_submitted",
+      "alerts": [],
+      "publish_attempted": false
+    },
+    {
+      "source_product_id": "B0C2YVTT41",
+      "product_url": "https://detail.1688.com/offer/1047817299297.html",
+      "status": "ok",
+      "reason": "collect_submitted",
+      "alerts": [],
+      "publish_attempted": false
+    },
+    {
+      "source_product_id": "B07WZZFL9T",
+      "product_url": "https://detail.1688.com/offer/894039584637.html",
+      "status": "ok",
+      "reason": "collect_submitted",
+      "alerts": [],
+      "publish_attempted": false
+    },
+    {
+      "source_product_id": "B07WZZFL9T",
+      "product_url": "https://detail.1688.com/offer/897627714143.html",
+      "status": "ok",
+      "reason": "collect_submitted",
+      "alerts": [],
+      "publish_attempted": false
+    },
+    {
+      "source_product_id": "B07WZZFL9T",
+      "product_url": "https://detail.1688.com/offer/1032770988396.html",
+      "status": "ok",
+      "reason": "collect_submitted",
+      "alerts": [],
+      "publish_attempted": false
+    }
+  ],
+  "env_presence": {
+    "discovered_env_names": [
+      "ADSPOWER_API_URL",
+      "ADSPOWER_API_KEY",
+      "ADSPOWER_USER_ID",
+      "COCO_DXM_SCREENSHOT_DIR",
+      "DIANXIAOMI_ACCOUNT",
+      "DIANXIAOMI_PASSWORD",
+      "DXM_ACCOUNT",
+      "DXM_PASSWORD"
+    ],
+    "required_env_names": [
+      "ADSPOWER_API_KEY",
+      "ADSPOWER_USER_ID"
+    ],
+    "present": {
+      "ADSPOWER_API_URL": true,
+      "ADSPOWER_API_KEY": "<redacted>",
+      "ADSPOWER_USER_ID": true,
+      "COCO_DXM_SCREENSHOT_DIR": false,
+      "DIANXIAOMI_ACCOUNT": false,
+      "DIANXIAOMI_PASSWORD": "<redacted>",
+      "DXM_ACCOUNT": false,
+      "DXM_PASSWORD": "<redacted>"
+    },
+    "env_values_printed": false
+  },
+  "evidence": {
+    "collector_path": "scripts/dianxiaomi_collect.py",
+    "secret_values_printed": false
+  },
+  "next_action": ""
+}

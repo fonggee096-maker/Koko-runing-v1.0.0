@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="760" viewBox="0 0 980 760">
+<style>
+text{font-family:Arial,Helvetica,sans-serif;fill:#111827}.title{font-size:22px;font-weight:700}.label{font-size:16px;font-weight:700}.small{font-size:12px}.shape-label{font-size:14px;fill:#f9fafb}.panel{fill:#f9fafb;stroke:#d1d5db}.badge{fill:#ffffff;stroke-width:2}
+</style>
+<rect width="980" height="760" fill="#ffffff"/>
+<text x="32" y="42" class="title">Koko visual evidence contact sheet: temu-run-v100-001</text>
+<rect x="32" y="58" width="240" height="34" rx="6" class="badge" stroke="#4b5563"/>
+<text x="46" y="81" class="label" fill="#4b5563">visual gate: reference_only</text>
+<text x="292" y="81" class="small">supplier: 1688-koko-run-v100-001</text>
+<rect x="32" y="110" width="424" height="260" rx="8" class="panel"/>
+<rect x="512" y="110" width="424" height="260" rx="8" class="panel"/>
+<text x="52" y="136" class="label">Amazon/source fixture placeholder</text>
+<text x="532" y="136" class="label">1688/supplier fixture placeholder</text>
+<rect x="82" y="150" width="260" height="56" rx="12" fill="#111827"/><rect x="160" y="164" width="105" height="28" rx="6" fill="#d1d5db"/><rect x="98" y="172" width="52" height="12" fill="#9ca3af"/><rect x="276" y="172" width="52" height="12" fill="#9ca3af"/>
+<rect x="560" y="150" width="220" height="70" rx="14" fill="#374151"/><text x="590" y="192" class="shape-label">reference only</text>
+<text x="52" y="250" class="small">Image ref: fixture://local-placeholder/temu-run-v100-001/source</text>
+<text x="52" y="270" class="small">Type: unknown</text>
+<text x="52" y="290" class="small">Shape: unknown</text>
+<text x="52" y="310" class="small">Closure: unknown</text>
+<text x="52" y="330" class="small">Phone window: unknown</text>
+<text x="532" y="250" class="small">Image ref: fixture://local-placeholder/1688-koko-run-v100-001/supplier</text>
+<text x="532" y="270" class="small">Type: running waist belt phone holder</text>
+<text x="532" y="290" class="small">Shape: slim horizontal waist belt, centered phone pocket, side elastic belt wings</text>
+<text x="532" y="310" class="small">Closure: top zipper phone-pocket opening plus waist buckle</text>
+<text x="532" y="330" class="small">Phone window: opaque front pocket, horizontal rectangular phone compartment, no clear touch window</text>
+<rect x="32" y="398" width="424" height="200" rx="8" class="panel"/>
+<rect x="512" y="398" width="424" height="200" rx="8" class="panel"/>
+<text x="52" y="426" class="label">Visual checks</text>
+<text x="532" y="426" class="label">Mismatch / audit reasons</text>
+<text x="52" y="456" class="small">pack/count: not_applicable</text>
+<text x="52" y="476" class="small">color: not_applicable</text>
+<text x="52" y="496" class="small">silhouette: not_applicable</text>
+<text x="52" y="516" class="small">closure: not_applicable</text>
+<text x="52" y="536" class="small">components: not_applicable</text>
+<text x="52" y="556" class="small">phone-window: not_applicable</text>
+<text x="532" y="456" class="small">Temu visual evidence is reference_only and cannot enter queue.</text>
+<text x="32" y="642" class="small">Offline audit evidence only. This SVG uses local fixture placeholders and does not prove live image fetch or live collection.</text>
+<text x="32" y="666" class="small">Queue binding: Amazon requires visual_gate_status=pass plus exact same-product gate pass; Temu remains reference_only.</text>
+</svg>

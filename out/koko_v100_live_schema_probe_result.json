@@ -1,0 +1,497 @@
+{
+  "schema_version": "koko_running.v1_0_0.live_schema_probe.v1",
+  "run_id": "koko-live-schema-20260612T160440Z-98d1c79e",
+  "generated_at": "2026-06-12T16:04:40.045051+00:00",
+  "dry_run": false,
+  "live_probe_attempted": true,
+  "live_network_called": true,
+  "live_business_actions_executed": false,
+  "max_samples_or_items": 1,
+  "max_products": 1,
+  "max_reopen_per_product": 0,
+  "secret_values_printed": false,
+  "secret_files_read": true,
+  "secret_files_read_detail": [
+    {
+      "basename": ".env",
+      "reason": "Hermes MCP config loader may read local env placeholders; only filenames and key names are reported."
+    }
+  ],
+  "scripts_modified": true,
+  "status": "partial",
+  "block_reason": "some_probe_paths_blocked",
+  "next_action": "Use passed live shapes to harden the adapter; provision safe tooling for blocked probes before replacing remaining pending_mapping.",
+  "preflight": {
+    "operator_authorization": true,
+    "operator_name_redacted": "authorized operator via Shirley",
+    "env_names_present": [],
+    "dotenv_related_key_names": [
+      "SORFTIME_MCP_KEY"
+    ],
+    "config_files": [
+      {
+        "basename": "config.yaml",
+        "exists": true
+      },
+      {
+        "basename": ".env",
+        "exists": true
+      }
+    ],
+    "discovery_artifacts": [
+      {
+        "path": "docs/koko-running/p0-implementation/sorftime_mcp_discovery.json",
+        "exists": true
+      },
+      {
+        "path": "docs/koko-running/p0-implementation/sorftime_live_probe_p0.py",
+        "exists": true
+      },
+      {
+        "path": "docs/koko-running/p0-implementation/sorftime_live_probe_result.json",
+        "exists": true
+      },
+      {
+        "path": "docs/koko-running/p0-implementation/ali1688_image_search_mcp_sample_result.json",
+        "exists": true
+      },
+      {
+        "path": "docs/koko-running/v1.0.0-product-package/koko_v100_value_loop_dry_run.py",
+        "exists": true
+      }
+    ],
+    "config_values_printed": false,
+    "env_values_printed": false
+  },
+  "probes": {
+    "amazon": {
+      "attempted": true,
+      "status": "passed",
+      "source_tool_or_endpoint_redacted": "mcp://sorftime/product_search",
+      "raw_shape_summary": {
+        "top_level_keys": [
+          "APlus",
+          "FBA费用",
+          "上架时间",
+          "主图",
+          "产品ASIN码",
+          "产品潜力指数",
+          "价格",
+          "包装尺寸",
+          "卖家国籍",
+          "发货方式",
+          "品牌",
+          "所属大类",
+          "所属细分类目",
+          "星级",
+          "月销量",
+          "月销额",
+          "标题",
+          "父级ASIN码",
+          "评论数",
+          "重量"
+        ],
+        "nested_key_paths_depth_3": [
+          "APlus",
+          "FBA费用",
+          "上架时间",
+          "主图",
+          "产品ASIN码",
+          "产品潜力指数",
+          "价格",
+          "包装尺寸",
+          "卖家国籍",
+          "发货方式",
+          "品牌",
+          "所属大类",
+          "所属细分类目",
+          "星级",
+          "月销量",
+          "月销额",
+          "标题",
+          "父级ASIN码",
+          "评论数",
+          "重量"
+        ],
+        "field_type_summary": {
+          "APlus": "bool",
+          "FBA费用": "float",
+          "上架时间": "str",
+          "主图": "str",
+          "产品ASIN码": "str",
+          "产品潜力指数": "float",
+          "价格": "float",
+          "包装尺寸": "int",
+          "卖家国籍": "str",
+          "发货方式": "str",
+          "品牌": "str",
+          "所属大类": "str",
+          "所属细分类目": "str",
+          "星级": "float",
+          "月销量": "int",
+          "月销额": "float",
+          "标题": "str",
+          "父级ASIN码": "str",
+          "评论数": "int",
+          "重量": "float"
+        },
+        "sample_count": 1,
+        "redacted_example_snippets": {
+          "产品ASIN码": "B07518RBH2",
+          "父级ASIN码": "B0B1ZHXFF4",
+          "主图": "https://m.media-amazon.com/images/I/41mtqLUicEL.jpg",
+          "标题": "ZELUS Weighted Vest, 6lb/8lb/12lb/16lb/20lb/25lb/30lb Weight Vest with Reflective Stripe for Workout, Strength Training, Running, Fitness, Muscle Building, Weight Loss, Weightlifti",
+          "品牌": "ZELUS",
+          "价格": 28.97,
+          "月销额": 1612180.5,
+          "月销量": 55650,
+          "星级": 4.6,
+          "评论数": 16198,
+          "发货方式": "FBA",
+          "产品潜力指数": -99.0
+        }
+      },
+      "normalized_preview": {
+        "source_product_id": "B07518RBH2",
+        "source_platform": "amazon",
+        "source_role": "listing_candidate",
+        "listing_policy": "listing_candidate",
+        "collection_eligibility": "eligible",
+        "listing_allowed": true,
+        "title": "ZELUS Weighted Vest, 6lb/8lb/12lb/16lb/20lb/25lb/30lb Weight Vest with Reflective Stripe for Workout, Strength Training, Running, Fitness, Muscle Building, Weight Loss, Weightlifti",
+        "image_url": "https://m.media-amazon.com/images/I/41mtqLUicEL.jpg",
+        "product_url": "https://example.invalid/redacted-amazon-product",
+        "price": 28.97,
+        "category": null,
+        "evidence": {
+          "source": "str",
+          "mode": "str"
+        }
+      },
+      "pending_mapping_updates": [
+        "source_metrics can be mapped from observed live Amazon Sorftime keys after adapter hardening."
+      ],
+      "warnings": [],
+      "blocker": ""
+    },
+    "temu": {
+      "attempted": true,
+      "status": "passed",
+      "source_tool_or_endpoint_redacted": "mcp://sorftime/temu_product_search_from_name",
+      "raw_shape_summary": {
+        "top_level_keys": [
+          "BrandName",
+          "BsrCategory",
+          "CumulativeSaleCount",
+          "Department",
+          "ManagedType",
+          "MonthlySaleAmount",
+          "MonthlySaleCount",
+          "MonthlySaleCountGrowth",
+          "Photo",
+          "Price",
+          "ProductId",
+          "ProductName",
+          "ReviewCount",
+          "SaleTime",
+          "Star",
+          "StoreName"
+        ],
+        "nested_key_paths_depth_3": [
+          "BrandName",
+          "BsrCategory",
+          "BsrCategory[]",
+          "BsrCategory[].Name",
+          "BsrCategory[].NodeId",
+          "CumulativeSaleCount",
+          "Department",
+          "Department.Name",
+          "Department.NodeId",
+          "ManagedType",
+          "MonthlySaleAmount",
+          "MonthlySaleCount",
+          "MonthlySaleCountGrowth",
+          "Photo",
+          "Price",
+          "ProductId",
+          "ProductName",
+          "ReviewCount",
+          "SaleTime",
+          "Star",
+          "StoreName"
+        ],
+        "field_type_summary": {
+          "BrandName": "str",
+          "BsrCategory": "array",
+          "BsrCategory[].Name": "str",
+          "BsrCategory[].NodeId": "str",
+          "CumulativeSaleCount": "int",
+          "Department": "object",
+          "Department.Name": "str",
+          "Department.NodeId": "str",
+          "ManagedType": "str",
+          "MonthlySaleAmount": "float",
+          "MonthlySaleCount": "int",
+          "MonthlySaleCountGrowth": "float",
+          "Photo": "str",
+          "Price": "float",
+          "ProductId": "str",
+          "ProductName": "str",
+          "ReviewCount": "int",
+          "SaleTime": "str",
+          "Star": "float",
+          "StoreName": "str"
+        },
+        "sample_count": 1,
+        "redacted_example_snippets": {
+          "ProductId": "601102330899317",
+          "ProductName": "1pc/2pcs/4pcs Elastic Waist Belt Adjustable Buckle-Free Belt, Suitable for Jeans, Invisible Stretch Belt, Unisex, Slim Waist-Buckle-Free Comfortable Design, Adjustable And Elastic,",
+          "Photo": "https://img.kwcdn.com/product/fancy/1173dc8d-065c-4834-9624-244cce7cd77d.jpg",
+          "StoreName": "",
+          "BrandName": "SUOSDEY",
+          "CumulativeSaleCount": 81000,
+          "MonthlySaleCount": 12728,
+          "MonthlySaleAmount": 21764.88,
+          "MonthlySaleCountGrowth": 0.0,
+          "Price": 1.71,
+          "ManagedType": "半托管",
+          "ReviewCount": 163
+        }
+      },
+      "normalized_preview": {
+        "source_product_id": "601102330899317",
+        "source_platform": "temu",
+        "source_role": "trend_reference",
+        "listing_policy": "reference_only",
+        "collection_eligibility": "not_eligible",
+        "listing_allowed": false,
+        "title": "1pc/2pcs/4pcs Elastic Waist Belt Adjustable Buckle-Free Belt, Suitable for Jeans, Invisible Stretch Belt, Unisex, Slim Waist-Buckle-Free Comfortable Design, Adjustable And Elastic,",
+        "image_url": "https://example.invalid/redacted-temu-image",
+        "product_url": "https://example.invalid/redacted-temu-product",
+        "price": 1.71,
+        "category": null,
+        "days_since_listing": null
+      },
+      "pending_mapping_updates": [
+        "trend_metrics can be mapped from observed live Temu Sorftime keys; listing remains reference_only/not_eligible."
+      ],
+      "warnings": [],
+      "blocker": ""
+    },
+    "aliprice_reverse_lookup": {
+      "attempted": false,
+      "status": "blocked",
+      "source_tool_or_endpoint_redacted": "unconfigured://aliprice_reverse_lookup",
+      "raw_shape_summary": {},
+      "normalized_preview": {},
+      "pending_mapping_updates": [
+        "pending_mapping remains: no safe live entry was available for this probe."
+      ],
+      "warnings": [],
+      "blocker": "missing_safe_aliprice_live_tool_or_fixture"
+    },
+    "ali1688": {
+      "attempted": true,
+      "status": "passed",
+      "source_tool_or_endpoint_redacted": "artifact://ali1688_image_search_mcp_sample_result.json",
+      "raw_shape_summary": {
+        "top_level_keys": [
+          "city",
+          "company_name",
+          "evidence_source",
+          "image_url",
+          "moq",
+          "offer_id",
+          "price",
+          "product_url",
+          "province",
+          "rank",
+          "shop_url",
+          "title"
+        ],
+        "nested_key_paths_depth_3": [
+          "city",
+          "company_name",
+          "evidence_source",
+          "image_url",
+          "moq",
+          "offer_id",
+          "price",
+          "product_url",
+          "province",
+          "rank",
+          "shop_url",
+          "title"
+        ],
+        "field_type_summary": {
+          "city": "str",
+          "company_name": "str",
+          "evidence_source": "str",
+          "image_url": "str",
+          "moq": "int",
+          "offer_id": "str",
+          "price": "float",
+          "product_url": "str",
+          "province": "str",
+          "rank": "int",
+          "shop_url": "str",
+          "title": "str"
+        },
+        "sample_count": 1,
+        "redacted_example_snippets": {
+          "rank": 1,
+          "offer_id": "577263004512",
+          "product_url": "https://detail.1688.com/offer/577263004512.html",
+          "image_url": "https://cbu01.alicdn.com/img/ibank/O1CN01EPWOkC1ht1fGcUW2N_!!1755364334-0-cib.jpg",
+          "title": "亚马逊热销pvc手机防水袋 IPX8触摸屏防水手机袋 可触屏防水袋",
+          "price": 7.5,
+          "moq": 2,
+          "province": "广东",
+          "city": "深圳",
+          "company_name": "sample supplier",
+          "shop_url": "https://sample.1688.com",
+          "evidence_source": "1688_image_search"
+        }
+      },
+      "normalized_preview": {
+        "supplier_candidate_id": "577263004512",
+        "supplier_platform": "1688",
+        "title": "亚马逊热销pvc手机防水袋 IPX8触摸屏防水手机袋 可触屏防水袋",
+        "image_url": "https://cbu01.alicdn.com/img/ibank/O1CN01EPWOkC1ht1fGcUW2N_!!1755364334-0-cib.jpg",
+        "product_url": "https://detail.1688.com/offer/577263004512.html",
+        "price": 7.5,
+        "moq": 2,
+        "province": "广东",
+        "city": "深圳",
+        "company_name": "sample supplier",
+        "shop_url": "https://sample.1688.com",
+        "evidence_source": "1688_image_search"
+      },
+      "pending_mapping_updates": [
+        "search_trace remains pending_mapping: reused prior safe single-sample 1688 artifact, no new live 1688 call."
+      ],
+      "warnings": [
+        "Existing artifact evidence was reused to avoid captcha/verification-control browser probing."
+      ],
+      "blocker": ""
+    },
+    "dianxiaomi_queue_dry_run": {
+      "attempted": true,
+      "status": "passed",
+      "source_tool_or_endpoint_redacted": "local://koko_field_mapping_adapter.build_dianxiaomi_queue_item",
+      "raw_shape_summary": {
+        "top_level_keys": [
+          "decision_id",
+          "dry_run",
+          "pricing",
+          "product_url",
+          "queue_id",
+          "requires_user_confirmation",
+          "source_platform",
+          "source_product_id",
+          "status",
+          "supplier_candidate_id",
+          "supplier_platform"
+        ],
+        "nested_key_paths_depth_3": [
+          "decision_id",
+          "dry_run",
+          "pricing",
+          "pricing.currency_note",
+          "pricing.price_multiplier_range",
+          "pricing.price_multiplier_range[]",
+          "pricing.source_supplier_platform",
+          "pricing.suggested_price_max",
+          "pricing.suggested_price_min",
+          "pricing.supplier_price",
+          "product_url",
+          "queue_id",
+          "requires_user_confirmation",
+          "source_platform",
+          "source_product_id",
+          "status",
+          "supplier_candidate_id",
+          "supplier_platform"
+        ],
+        "field_type_summary": {
+          "decision_id": "str",
+          "dry_run": "bool",
+          "pricing": "object",
+          "pricing.currency_note": "str",
+          "pricing.price_multiplier_range": "array",
+          "pricing.source_supplier_platform": "str",
+          "pricing.suggested_price_max": "float",
+          "pricing.suggested_price_min": "float",
+          "pricing.supplier_price": "float",
+          "product_url": "str",
+          "queue_id": "str",
+          "requires_user_confirmation": "bool",
+          "source_platform": "str",
+          "source_product_id": "str",
+          "status": "str",
+          "supplier_candidate_id": "str",
+          "supplier_platform": "str"
+        },
+        "sample_count": 1,
+        "redacted_example_snippets": {
+          "queue_id": "dxm-decision-B07518RBH2",
+          "decision_id": "decision-B07518RBH2",
+          "source_product_id": "B07518RBH2",
+          "source_platform": "amazon",
+          "supplier_candidate_id": "1688-koko-run-v100-001",
+          "supplier_platform": "1688",
+          "product_url": "https://detail.1688.com/offer/1688-koko-run-v100-001.html",
+          "pricing": {
+            "source_supplier_platform": "str",
+            "supplier_price": "float",
+            "price_multiplier_range": "array",
+            "suggested_price_min": "float",
+            "suggested_price_max": "float",
+            "currency_note": "str"
+          },
+          "status": "queued",
+          "dry_run": true,
+          "requires_user_confirmation": true
+        }
+      },
+      "normalized_preview": {
+        "queue_id": "dxm-decision-B07518RBH2",
+        "decision_id": "decision-B07518RBH2",
+        "source_product_id": "B07518RBH2",
+        "source_platform": "amazon",
+        "supplier_candidate_id": "1688-koko-run-v100-001",
+        "supplier_platform": "1688",
+        "product_url": "https://detail.1688.com/offer/1688-koko-run-v100-001.html",
+        "pricing": {
+          "source_supplier_platform": "str",
+          "supplier_price": "float",
+          "price_multiplier_range": "array",
+          "suggested_price_min": "float",
+          "suggested_price_max": "float",
+          "currency_note": "str"
+        },
+        "status": "queued",
+        "dry_run": true,
+        "requires_user_confirmation": true
+      },
+      "pending_mapping_updates": [
+        "dianxiaomi_payload remains pending_mapping: this probe intentionally generated only a local dry-run queue item."
+      ],
+      "warnings": [
+        "No Dianxiaomi live collection/import/publish call was made."
+      ],
+      "blocker": ""
+    }
+  },
+  "summary": {
+    "passed_probes": [
+      "amazon",
+      "temu",
+      "ali1688",
+      "dianxiaomi_queue_dry_run"
+    ],
+    "blocked_probes": [
+      "aliprice_reverse_lookup"
+    ]
+  }
+}

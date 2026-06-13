@@ -1,0 +1,409 @@
+{
+  "schema_version": "koko_running.v1_0_0.dianxiaomi_handoff_payload.v1",
+  "generated_at": "2026-06-13T01:22:31.297604+00:00",
+  "status": "waiting_user_confirmation",
+  "publish_allowed": false,
+  "allowed_target_actions": [
+    "draft",
+    "collection_queue",
+    "import_queue"
+  ],
+  "live_collection_attempted": false,
+  "collection_queue_path": "out/koko_scene6_collection_queue.json",
+  "preconfirm_result_path": "out/koko_scene6_preconfirm_result.json",
+  "candidates": [
+    {
+      "decision_id": "decision-B0C2YVTT41-682044908417",
+      "decision": "review_to_user_confirm",
+      "source": {
+        "platform": "amazon",
+        "source_product_id": "B0C2YVTT41"
+      },
+      "supplier_candidate_id": "682044908417",
+      "pricing": {
+        "source_supplier_platform": "1688",
+        "supplier_price": 20.0,
+        "price_multiplier_range": [
+          2.5,
+          3.0
+        ],
+        "suggested_price_min": 50.0,
+        "suggested_price_max": 60.0,
+        "currency_note": "The rule is a multiplier contract over normalized 1688 supplier price; downstream currency conversion and margin validation remain outside this offline dry-run."
+      },
+      "risk": {
+        "risk_flags": [
+          "negative_potential_index",
+          "missing_aplus",
+          "category_fit_unclear"
+        ],
+        "risk_scan": {
+          "title": "Pander Two Way Zipper Fanny Pack Nylon Everywhere Belt Bag for Women, Water Repellent Waist Packs, Crossbody Bags with Adjustable Strap (White Opal).",
+          "matched": [
+            {
+              "keyword": "Fan",
+              "category": "implied_regulated_product_features",
+              "risk_level": "high"
+            }
+          ],
+          "risk_level": "high",
+          "default_decision_effect": "review_or_reject",
+          "can_auto_pass": false
+        }
+      },
+      "report": {
+        "result_path": "out/koko_v100_live_value_loop_result.json",
+        "report_path": "out/koko_v100_live_value_loop_report.md",
+        "visual_evidence": {
+          "source_image_ref": "out/live_images/amazon_source_B0C2YVTT41.jpg",
+          "supplier_image_ref": "out/live_images/supplier_1688_682044908417.jpg",
+          "source_image_download": {
+            "role": "amazon_source",
+            "url": "https://m.media-amazon.com/images/I/31vVpQBve9L.jpg",
+            "download_status": "downloaded",
+            "local_path": "out/live_images/amazon_source_B0C2YVTT41.jpg",
+            "content_type": "image/jpeg",
+            "bytes": 11476,
+            "blocker": ""
+          },
+          "supplier_image_download": {
+            "role": "supplier_1688",
+            "url": "https://cbu01.alicdn.com/img/ibank/O1CN01TxzaKZ1JMv6XfIsVw_!!980991015-0-cib.jpg",
+            "download_status": "downloaded",
+            "local_path": "out/live_images/supplier_1688_682044908417.jpg",
+            "content_type": "image/jpeg",
+            "bytes": 23467,
+            "blocker": ""
+          },
+          "contact_sheet_path": "out/live_contact_sheets/B0C2YVTT41_682044908417.html",
+          "visual_checks": [
+            {
+              "field": "pack_count",
+              "check": "pack/count/bundle composition",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "bundle_composition",
+              "check": "pack/count/bundle composition",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "color_combination",
+              "check": "color combination",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "shape_silhouette_structure",
+              "check": "shape/silhouette/structure",
+              "status": "fail",
+              "source_value": "inferred from live title only; visual structure not verified",
+              "supplier_value": "inferred from 1688 recall title only; visual structure not verified"
+            },
+            {
+              "field": "closure_opening_mechanism",
+              "check": "closure/opening mechanism",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "accessories_straps_components",
+              "check": "accessories/straps/components",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "phone_window_layout_geometry",
+              "check": "phone-window/layout/geometry",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "brand_logo_ip_risk",
+              "check": "brand/logo/IP risk",
+              "status": "pass",
+              "source_value": "not verified from live evidence",
+              "supplier_value": "not verified from live evidence"
+            }
+          ],
+          "visual_mismatch_reasons": [
+            "shape/silhouette/structure conflict: source `inferred from live title only; visual structure not verified` vs supplier `inferred from 1688 recall title only; visual structure not verified`."
+          ],
+          "visual_gate_status": "reject",
+          "evidence_mode": "live_image_downloaded",
+          "no_live_image_fetch": false
+        }
+      }
+    },
+    {
+      "decision_id": "decision-B0C2YVTT41-904731505816",
+      "decision": "review_to_user_confirm",
+      "source": {
+        "platform": "amazon",
+        "source_product_id": "B0C2YVTT41"
+      },
+      "supplier_candidate_id": "904731505816",
+      "pricing": {
+        "source_supplier_platform": "1688",
+        "supplier_price": 23.0,
+        "price_multiplier_range": [
+          2.5,
+          3.0
+        ],
+        "suggested_price_min": 57.5,
+        "suggested_price_max": 69.0,
+        "currency_note": "The rule is a multiplier contract over normalized 1688 supplier price; downstream currency conversion and margin validation remain outside this offline dry-run."
+      },
+      "risk": {
+        "risk_flags": [
+          "negative_potential_index",
+          "missing_aplus",
+          "category_fit_unclear"
+        ],
+        "risk_scan": {
+          "title": "Pander Two Way Zipper Fanny Pack Nylon Everywhere Belt Bag for Women, Water Repellent Waist Packs, Crossbody Bags with Adjustable Strap (White Opal).",
+          "matched": [
+            {
+              "keyword": "Fan",
+              "category": "implied_regulated_product_features",
+              "risk_level": "high"
+            }
+          ],
+          "risk_level": "high",
+          "default_decision_effect": "review_or_reject",
+          "can_auto_pass": false
+        }
+      },
+      "report": {
+        "result_path": "out/koko_v100_live_value_loop_result.json",
+        "report_path": "out/koko_v100_live_value_loop_report.md",
+        "visual_evidence": {
+          "source_image_ref": "https://m.media-amazon.com/images/I/31vVpQBve9L.jpg",
+          "supplier_image_ref": "out/live_images/supplier_1688_904731505816.jpg",
+          "source_image_download": {
+            "role": "amazon_source",
+            "url": "https://m.media-amazon.com/images/I/31vVpQBve9L.jpg",
+            "download_status": "blocked",
+            "local_path": "",
+            "content_type": "",
+            "bytes": 0,
+            "blocker": "ConnectError"
+          },
+          "supplier_image_download": {
+            "role": "supplier_1688",
+            "url": "https://cbu01.alicdn.com/O1CN01TEyRuj1PHmIfCsJ0h_!!2219567891816-0-cib.jpg",
+            "download_status": "downloaded",
+            "local_path": "out/live_images/supplier_1688_904731505816.jpg",
+            "content_type": "image/jpeg",
+            "bytes": 54090,
+            "blocker": ""
+          },
+          "contact_sheet_path": "out/live_contact_sheets/B0C2YVTT41_904731505816.html",
+          "visual_checks": [
+            {
+              "field": "pack_count",
+              "check": "pack/count/bundle composition",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "bundle_composition",
+              "check": "pack/count/bundle composition",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "color_combination",
+              "check": "color combination",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "shape_silhouette_structure",
+              "check": "shape/silhouette/structure",
+              "status": "fail",
+              "source_value": "inferred from live title only; visual structure not verified",
+              "supplier_value": "inferred from 1688 recall title only; visual structure not verified"
+            },
+            {
+              "field": "closure_opening_mechanism",
+              "check": "closure/opening mechanism",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "accessories_straps_components",
+              "check": "accessories/straps/components",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "phone_window_layout_geometry",
+              "check": "phone-window/layout/geometry",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "brand_logo_ip_risk",
+              "check": "brand/logo/IP risk",
+              "status": "pass",
+              "source_value": "not verified from live evidence",
+              "supplier_value": "not verified from live evidence"
+            }
+          ],
+          "visual_mismatch_reasons": [
+            "Live image URLs were captured, but one or more images could not be downloaded; automatic pass is blocked."
+          ],
+          "visual_gate_status": "review",
+          "evidence_mode": "live_image_url_only",
+          "no_live_image_fetch": false
+        }
+      }
+    },
+    {
+      "decision_id": "decision-B0C2YVTT41-1047817299297",
+      "decision": "review_to_user_confirm",
+      "source": {
+        "platform": "amazon",
+        "source_product_id": "B0C2YVTT41"
+      },
+      "supplier_candidate_id": "1047817299297",
+      "pricing": {
+        "source_supplier_platform": "1688",
+        "supplier_price": 22.0,
+        "price_multiplier_range": [
+          2.5,
+          3.0
+        ],
+        "suggested_price_min": 55.0,
+        "suggested_price_max": 66.0,
+        "currency_note": "The rule is a multiplier contract over normalized 1688 supplier price; downstream currency conversion and margin validation remain outside this offline dry-run."
+      },
+      "risk": {
+        "risk_flags": [
+          "negative_potential_index",
+          "missing_aplus",
+          "category_fit_unclear"
+        ],
+        "risk_scan": {
+          "title": "Pander Two Way Zipper Fanny Pack Nylon Everywhere Belt Bag for Women, Water Repellent Waist Packs, Crossbody Bags with Adjustable Strap (White Opal).",
+          "matched": [
+            {
+              "keyword": "Fan",
+              "category": "implied_regulated_product_features",
+              "risk_level": "high"
+            }
+          ],
+          "risk_level": "high",
+          "default_decision_effect": "review_or_reject",
+          "can_auto_pass": false
+        }
+      },
+      "report": {
+        "result_path": "out/koko_v100_live_value_loop_result.json",
+        "report_path": "out/koko_v100_live_value_loop_report.md",
+        "visual_evidence": {
+          "source_image_ref": "https://m.media-amazon.com/images/I/31vVpQBve9L.jpg",
+          "supplier_image_ref": "out/live_images/supplier_1688_1047817299297.jpg",
+          "source_image_download": {
+            "role": "amazon_source",
+            "url": "https://m.media-amazon.com/images/I/31vVpQBve9L.jpg",
+            "download_status": "blocked",
+            "local_path": "",
+            "content_type": "",
+            "bytes": 0,
+            "blocker": "ReadTimeout"
+          },
+          "supplier_image_download": {
+            "role": "supplier_1688",
+            "url": "https://cbu01.alicdn.com/O1CN01lYd7Pu1v98crXGXzP_!!2219568716129-0-cib.jpg",
+            "download_status": "downloaded",
+            "local_path": "out/live_images/supplier_1688_1047817299297.jpg",
+            "content_type": "image/jpeg",
+            "bytes": 144503,
+            "blocker": ""
+          },
+          "contact_sheet_path": "out/live_contact_sheets/B0C2YVTT41_1047817299297.html",
+          "visual_checks": [
+            {
+              "field": "pack_count",
+              "check": "pack/count/bundle composition",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "bundle_composition",
+              "check": "pack/count/bundle composition",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "color_combination",
+              "check": "color combination",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "shape_silhouette_structure",
+              "check": "shape/silhouette/structure",
+              "status": "fail",
+              "source_value": "inferred from live title only; visual structure not verified",
+              "supplier_value": "inferred from 1688 recall title only; visual structure not verified"
+            },
+            {
+              "field": "closure_opening_mechanism",
+              "check": "closure/opening mechanism",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "accessories_straps_components",
+              "check": "accessories/straps/components",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "phone_window_layout_geometry",
+              "check": "phone-window/layout/geometry",
+              "status": "missing",
+              "source_value": null,
+              "supplier_value": null
+            },
+            {
+              "field": "brand_logo_ip_risk",
+              "check": "brand/logo/IP risk",
+              "status": "pass",
+              "source_value": "not verified from live evidence",
+              "supplier_value": "not verified from live evidence"
+            }
+          ],
+          "visual_mismatch_reasons": [
+            "Live image URLs were captured, but one or more images could not be downloaded; automatic pass is blocked."
+          ],
+          "visual_gate_status": "review",
+          "evidence_mode": "live_image_url_only",
+          "no_live_image_fetch": false
+        }
+      }
+    }
+  ]
+}

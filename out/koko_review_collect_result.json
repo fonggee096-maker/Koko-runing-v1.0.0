@@ -1,0 +1,51 @@
+{
+  "schema_version": "koko_running.v1_0_0.scene6_dianxiaomi_live.v1",
+  "status": "blocked",
+  "blocked_reason": "UserConfirmationRequired",
+  "stage": "scene6_dianxiaomi_live",
+  "entrypoint": "koko_owned_package_script",
+  "input_queue": "out/koko_review_selected_collection_queue.json",
+  "selected_count": 1,
+  "discarded_count": 11,
+  "collection_attempted": false,
+  "publish_attempted": false,
+  "processed_count": 0,
+  "item_results": [],
+  "env_presence": {
+    "discovered_env_names": [
+      "ADSPOWER_API_URL",
+      "ADSPOWER_API_KEY",
+      "ADSPOWER_USER_ID",
+      "COCO_DXM_SCREENSHOT_DIR",
+      "DIANXIAOMI_ACCOUNT",
+      "DIANXIAOMI_PASSWORD",
+      "DXM_ACCOUNT",
+      "DXM_PASSWORD"
+    ],
+    "required_env_names": [
+      "ADSPOWER_API_KEY",
+      "ADSPOWER_USER_ID"
+    ],
+    "present": {
+      "ADSPOWER_API_URL": false,
+      "ADSPOWER_API_KEY": "<redacted>",
+      "ADSPOWER_USER_ID": false,
+      "COCO_DXM_SCREENSHOT_DIR": false,
+      "DIANXIAOMI_ACCOUNT": false,
+      "DIANXIAOMI_PASSWORD": "<redacted>",
+      "DXM_ACCOUNT": false,
+      "DXM_PASSWORD": "<redacted>"
+    },
+    "env_values_printed": false
+  },
+  "evidence": {
+    "collector_path": "scripts/dianxiaomi_collect.py",
+    "secret_values_printed": false
+  },
+  "next_action": "老方确认 selected_rows 后，才能重新运行本 Koko Scene6 script with --user-confirmed。",
+  "review_queue_path": "out/koko_review_selected_collection_queue.json",
+  "review_selected_count": 1,
+  "webui_collect_mode": "preconfirm_only",
+  "webui_collect_mode_label": "仅生成审核队列，未执行真实采集",
+  "returncode": 0
+}

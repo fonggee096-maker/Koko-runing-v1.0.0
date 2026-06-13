@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Koko Running 审核工作台</title>
+    <link rel="stylesheet" href="/review_workbench.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Koko Running v1.0.0</p>
+          <h1>人工审核采集工作台</h1>
+        </div>
+        <div class="boundary">只采集草稿，不发布</div>
+      </header>
+
+      <section id="summary" class="summary-grid shell-band" aria-label="Koko 工作过程摘要"></section>
+      <section id="workflow" class="workflow shell-band" aria-label="Koko 工作流程"></section>
+      <section id="collectSummary" class="collect-summary shell-band" aria-label="采集确认摘要"></section>
+
+      <section class="panel shell-band">
+        <div class="panel-head">
+          <div>
+            <h2>待确认商品</h2>
+            <p id="tableHint">勾选确认能采的 Amazon 行，再点击采集生成 Koko 审核队列。</p>
+          </div>
+          <div class="actions">
+            <button id="saveBtn" type="button">保存勾选</button>
+            <button id="collectBtn" type="button" disabled>采集</button>
+          </div>
+        </div>
+        <div id="message" class="message" hidden></div>
+        <div class="table-wrap compact-review-layout">
+          <table class="review-table">
+            <thead>
+              <tr>
+                <th class="check-col"></th>
+                <th>来源</th>
+                <th>商品</th>
+                <th>1688 货源 / 图片证据</th>
+                <th>Koko 判断 / 风险 / 采集资格</th>
+                <th class="review-action-head">审核动作</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="/review_workbench.js"></script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "schema_version": "koko_running.v1_0_0.risk_exclusion_keywords",
+  "default_risk_level": "high",
+  "default_decision_effect": "review_or_reject",
+  "auto_pass_policy": "Any matched keyword blocks automatic pass; route to review or reject.",
+  "categories": [
+    {
+      "category_id": "us_fcc_electronics_wireless",
+      "risk_level": "high",
+      "keywords": ["FCC", "FCC ID", "FCC-ID", "FCCID", "FCC SDOC", "FCC-SDOC", "FCC Certified", "FCC Approved", "FCC Compliant", "FCC Listed", "FCC Registered", "FCC Tested", "FCC Conformity"]
+    },
+    {
+      "category_id": "us_fda_food_medical_cosmetic",
+      "risk_level": "high",
+      "keywords": ["FDA", "FDA Approved", "FDA-Approved", "FDA Certified", "FDA-Certified", "FDA Registered", "FDA-Registered", "FDA Compliant", "FDA Listed", "FDA Cleared", "FDA-Cleared", "FDA 510(k)", "FDA 510k", "FDA 21 CFR", "Food and Drug Administration"]
+    },
+    {
+      "category_id": "children_safety",
+      "risk_level": "high",
+      "keywords": ["CPC", "CPSC", "ASTM F963", "ASTM-F963", "CPSIA", "CPSIA Compliant", "Lead Free", "Phthalate Free", "Non-Toxic", "Child Safe", "Baby Safe", "Toddler Safe", "Toy Safety"]
+    },
+    {
+      "category_id": "electronic_safety",
+      "risk_level": "high",
+      "keywords": ["UL", "UL Listed", "UL-Listed", "UL Certified", "UL-Certified", "UL Approved", "ETL", "ETL Listed", "ETL Certified", "CSA", "CSA Certified", "NRTL", "NRTL Listed"]
+    },
+    {
+      "category_id": "energy_environment",
+      "risk_level": "high",
+      "keywords": ["DOE", "DOE Certified", "Energy Star", "EnergyStar", "Energy Star Certified", "CEC", "CEC Certified", "FTC", "FTC Compliant", "EPA", "EPA Certified"]
+    },
+    {
+      "category_id": "food_contact",
+      "risk_level": "high",
+      "keywords": ["Food Safe", "Food-Safe", "Food Grade", "Food-Grade", "BPA Free", "BPA-Free", "LFGB", "FDA Food Contact", "Food Contact Safe", "Dishwasher Safe", "Microwave Safe"]
+    },
+    {
+      "category_id": "medical_health",
+      "risk_level": "high",
+      "keywords": ["Medical", "Medical Device", "Therapeutic", "Diagnostic", "OTC", "Over The Counter", "510(k)", "510k", "Class I Medical", "Class II Medical", "Prescription", "Rx", "Clinical", "Clinically Proven", "Doctor Recommended"]
+    },
+    {
+      "category_id": "cosmetic_personal_care",
+      "risk_level": "high",
+      "keywords": ["MoCRA", "Cosmetic", "Skincare", "Makeup", "Beauty", "Personal Care", "Cruelty Free", "Vegan", "Organic", "Natural", "Hypoallergenic", "Dermatologist Tested", "Paraben Free", "Sulfate Free"]
+    },
+    {
+      "category_id": "eu_ukca_electrical_toy_food_medical_cosmetic",
+      "risk_level": "high",
+      "keywords": ["CE", "CE Mark", "CE-Mark", "CE Marked", "CE-Marked", "CE Certified", "CE-Certified", "CE Approved", "CE Compliant", "CE Conformity", "CE Declaration", "CE Marking", "UKCA", "UKCA Mark", "UKCA-Mark", "UKCA Certified", "UKCA Approved", "UK Conformity Assessed", "RoHS", "RoHS 2", "RoHS Compliant", "RoHS Certified", "REACH", "REACH Compliant", "REACH SVHC", "RED", "RED Certified", "LVD", "LVD Compliant", "EMC", "EMC Compliant", "WEEE", "WEEE Compliant", "EN 71", "EN71", "EN 71-1", "EN 71-2", "EN 71-3", "EN 62115", "EN62115", "CE Toy", "LFGB Certified", "LFGB Approved", "Food Contact", "Food-Contact", "EU Food Grade", "EU Food Safe", "Food Contact Material", "FCM", "MDR", "MDR Certified", "MDD", "CE Medical", "Class I", "Class IIa", "Class IIb", "CE 0123", "CE 0473", "CE 1023", "CPNP", "CPNP Registered", "EU Cosmetic", "Cosmetic Product"]
+    },
+    {
+      "category_id": "implied_regulated_product_features",
+      "risk_level": "high",
+      "keywords": ["Bluetooth", "BT", "WiFi", "Wi-Fi", "Wireless", "Radio", "RF", "Remote Control", "Remote", "Infrared", "IR", "Zigbee", "Z-Wave", "Cellular", "4G", "5G", "GPS", "NFC", "Battery", "Li-ion", "Lithium", "Lithium-ion", "Power Bank", "Charger", "Adapter", "Power Supply", "USB Charger", "Wall Charger", "Car Charger", "Solar Charger", "Electric", "Electronic", "Digital", "LED", "Light", "Lamp", "Bulb", "Heater", "Fan", "Appliance", "Cooker", "Oven", "Microwave", "Toaster", "Kettle", "Iron", "Hair Dryer", "Straightener", "Curler", "Baby", "Infant", "Toddler", "Kid", "Child", "Children", "Newborn", "Nursery", "Crib", "Stroller", "Car Seat", "High Chair", "Playpen", "Bottle", "Pacifier", "Teether", "Toy", "Game", "Play", "Kitchen", "Kitchenware", "Utensil", "Cookware", "Tableware", "Plate", "Bowl", "Cup", "Mug", "Glass", "Cutlery", "Knife", "Fork", "Spoon", "Cutting Board", "Food Storage", "Container", "Lunch Box", "Water Bottle", "Health", "Personal Care", "Beauty", "Skincare", "Makeup", "Cosmetic", "Dental", "Oral Care", "Toothbrush", "Floss", "Mouthwash", "Shampoo", "Conditioner", "Soap", "Lotion", "Cream", "Sunscreen", "Deodorant", "Perfume", "Cologne", "Massage", "Therapy", "Pain Relief", "Sleep Aid"]
+    }
+  ]
+}

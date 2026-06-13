@@ -1,0 +1,100 @@
+{
+  "schema_version": "koko_running.v1_0_0.product_contract.p0",
+  "product": {
+    "name": "Koko Running",
+    "version": "1.0.0",
+    "status": "p0_product_package"
+  },
+  "layers": {
+    "soul": {
+      "role": "running_category_digital_employee",
+      "owns": [
+        "identity",
+        "user_interaction_boundary",
+        "compliance_red_lines",
+        "decision_language",
+        "final_product_judgment"
+      ]
+    },
+    "virtualized_skill": {
+      "role": "product_selection_and_gatekeeping_method",
+      "static_parameter_models": [
+        "high_growth",
+        "blue_ocean",
+        "trend_new",
+        "trend_growth",
+        "stable_hot"
+      ],
+      "owns": [
+        "user_custom_parameters",
+        "risk_gates",
+        "exact_same_product_gate",
+        "queue_eligibility_gate"
+      ]
+    },
+    "mcp": {
+      "role": "bounded_execution_layer",
+      "owns": [
+        "tool_execution",
+        "evidence_recall",
+        "normalization"
+      ],
+      "does_not_own": [
+        "product_identity",
+        "business_decision",
+        "queue_authorization"
+      ]
+    }
+  },
+  "listing_policy": {
+    "amazon": {
+      "source_role": "listing_candidate",
+      "listing_policy": "listing_candidate",
+      "collection_eligibility": "eligible"
+    },
+    "temu": {
+      "source_role": "trend_reference",
+      "listing_policy": "reference_only",
+      "collection_eligibility": "not_eligible"
+    }
+  },
+  "mcp_tools": {
+    "sorftime": {
+      "boundary": "Amazon and Temu discovery evidence, not product body."
+    },
+    "koko_1688_image_search": {
+      "search_1688_by_image": {
+        "boundary": "1688 visual supplier recall only.",
+        "requires_downstream_gate": "exact_same_product_gate"
+      }
+    },
+    "dianxiaomi": {
+      "boundary": "P0 dry-run queue target only."
+    }
+  },
+  "delivery_boundary": {
+    "sell": [
+      "SOUL digital employee boundary",
+      "virtualized SKILL decision and gate chain",
+      "MCP-backed execution evidence",
+      "P0 value loop report and dry-run queue"
+    ],
+    "do_not_sell": [
+      "bare MCP server",
+      "Sorftime wrapper",
+      "direct Temu listing workflow",
+      "live Dianxiaomi publishing in P0",
+      "account custody or platform control bypass"
+    ]
+  },
+  "queue_policy": {
+    "dianxiaomi_queue_requires": {
+      "source_platform": "amazon",
+      "decision": "pass",
+      "listing_policy": "listing_candidate",
+      "collection_eligibility": "eligible",
+      "exact_same_product_gate_status": "pass"
+    },
+    "temu_never_queues": true
+  }
+}
