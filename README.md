@@ -10,7 +10,7 @@ Koko Running 是面向跨境卖家的选品与货源决策型数字员工产品�
 
 第一次使用请先看：
 
-- [Koko Running 新手图文教程：从 Hermes Agent 到桌面审核器](docs/koko-hermes-desktop-reviewer-tutorial.md)
+- [Koko Running 新手图文教程：只用 Hermes Agent 操作](docs/koko-hermes-desktop-reviewer-tutorial.md)
 
 ## 本版本包含
 
@@ -21,6 +21,14 @@ Koko Running 是面向跨境卖家的选品与货源决策型数字员工产品�
 - P1.2 审核体验修正：风险解释、Temu reference_only 说明、一品多候选依据、审核动作首屏可见
 
 ## 启动审核工作台
+
+新手不要手动执行命令，直接在 Hermes Agent 里说：
+
+```text
+请帮我打开 Koko 桌面审核器。不要打开 WebUI，不要让我手动敲命令。
+```
+
+下面是开发者可选方式，新手可以跳过：
 
 ```bash
 python scripts/koko_review_webui_server.py --host 127.0.0.1 --port 8787

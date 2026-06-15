@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="460" viewBox="0 0 1120 460" role="img" aria-labelledby="title desc">
   <title id="title">Koko Running startup flow</title>
-  <desc id="desc">From GitHub clone to Hermes Agent check to desktop reviewer.</desc>
+  <desc id="desc">From opening the project in Hermes Agent to desktop reviewer.</desc>
   <rect width="1120" height="460" fill="#f7f8fa"/>
   <rect x="48" y="44" width="1024" height="372" rx="18" fill="#ffffff" stroke="#d7dde5"/>
   <text x="80" y="96" font-family="Arial, 'Noto Sans CJK SC', sans-serif" font-size="30" font-weight="700" fill="#1f2937">Koko Running 新手启动路线</text>
-  <text x="80" y="130" font-family="Arial, 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#4b5563">先把项目放到电脑里，再让 Hermes Agent 检查，最后打开桌面审核器。</text>
+  <text x="80" y="130" font-family="Arial, 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#4b5563">全程在 Hermes Agent 里操作：打开项目、检查环境、启动审核器、保存人工结论。</text>
 
   <g font-family="Arial, 'Noto Sans CJK SC', sans-serif">
     <rect x="86" y="188" width="200" height="112" rx="14" fill="#e8f3ff" stroke="#7bb6f3"/>
-    <text x="126" y="226" font-size="20" font-weight="700" fill="#0f3b66">1. 下载项目</text>
-    <text x="112" y="260" font-size="16" fill="#244762">git clone 仓库</text>
-    <text x="112" y="284" font-size="16" fill="#244762">进入 Koko 文件夹</text>
+    <text x="118" y="226" font-size="20" font-weight="700" fill="#0f3b66">1. 打开项目</text>
+    <text x="112" y="260" font-size="16" fill="#244762">在 Hermes Agent</text>
+    <text x="112" y="284" font-size="16" fill="#244762">选择 Koko 文件夹</text>
 
     <rect x="344" y="188" width="200" height="112" rx="14" fill="#fff4de" stroke="#e4ae4f"/>
-    <text x="386" y="226" font-size="20" font-weight="700" fill="#6b4600">2. 打开 Hermes</text>
-    <text x="368" y="260" font-size="16" fill="#5d4a24">选择这个项目目录</text>
-    <text x="368" y="284" font-size="16" fill="#5d4a24">让 Agent 检查环境</text>
+    <text x="386" y="226" font-size="20" font-weight="700" fill="#6b4600">2. 检查环境</text>
+    <text x="368" y="260" font-size="16" fill="#5d4a24">把提示词发给</text>
+    <text x="368" y="284" font-size="16" fill="#5d4a24">Hermes Agent</text>
 
     <rect x="602" y="188" width="200" height="112" rx="14" fill="#eaf8ee" stroke="#74bd82"/>
     <text x="644" y="226" font-size="20" font-weight="700" fill="#235c31">3. 启动审核器</text>
-    <text x="626" y="260" font-size="16" fill="#2f5938">运行桌面审核台</text>
-    <text x="626" y="284" font-size="16" fill="#2f5938">不需要打开端口</text>
+    <text x="626" y="260" font-size="16" fill="#2f5938">让 Agent 打开窗口</text>
+    <text x="626" y="284" font-size="16" fill="#2f5938">不手动敲命令</text>
 
     <rect x="860" y="188" width="200" height="112" rx="14" fill="#f3eefe" stroke="#a78bfa"/>
     <text x="910" y="226" font-size="20" font-weight="700" fill="#4c1d95">4. 人工确认</text>
