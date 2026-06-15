@@ -6,6 +6,12 @@ Koko Running 是面向跨境卖家的选品与货源决策型数字员工产品�
 
 一句话：别人用 MCP 得到一堆商品数据；Koko Running 给用户一个可执行的上品决策。
 
+## 新手图文教程
+
+第一次使用请先看：
+
+- [Koko Running 新手图文教程：从 Hermes Agent 到桌面审核器](docs/koko-hermes-desktop-reviewer-tutorial.md)
+
 ## 本版本包含
 
 - Koko Running v1.0.0 产品合同与边界文档

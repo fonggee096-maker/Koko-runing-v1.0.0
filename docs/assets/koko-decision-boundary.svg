@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img" aria-labelledby="title desc">
+  <title id="title">Koko decision boundary</title>
+  <desc id="desc">Koko passes only eligible Amazon candidates into collection confirmation.</desc>
+  <rect width="1120" height="420" fill="#f7f8fa"/>
+  <text x="72" y="68" font-family="Arial, 'Noto Sans CJK SC', sans-serif" font-size="30" font-weight="700" fill="#1f2937">Koko 的安全边界</text>
+  <text x="72" y="102" font-family="Arial, 'Noto Sans CJK SC', sans-serif" font-size="18" fill="#4b5563">审核器不是“一键发布”。它只把安全、同款、可采集的 Amazon 商品送到下一步确认。</text>
+  <g font-family="Arial, 'Noto Sans CJK SC', sans-serif">
+    <rect x="72" y="158" width="220" height="96" rx="14" fill="#e8f3ff" stroke="#7bb6f3"/>
+    <text x="110" y="194" font-size="20" font-weight="700" fill="#0f3b66">Amazon 候选</text>
+    <text x="100" y="224" font-size="16" fill="#334155">可以进入上品判断</text>
+
+    <rect x="72" y="282" width="220" height="72" rx="14" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="112" y="326" font-size="18" font-weight="700" fill="#475569">Temu 只做参考</text>
+
+    <path d="M312 206 H414" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M404 196 L416 206 L404 216" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="438" y="150" width="250" height="112" rx="14" fill="#fff7e6" stroke="#efc36a"/>
+    <text x="474" y="188" font-size="20" font-weight="700" fill="#6b4600">人工审核</text>
+    <text x="468" y="220" font-size="16" fill="#334155">同款、Logo、专利、资质</text>
+    <text x="468" y="244" font-size="16" fill="#334155">任何不确定都先复核</text>
+
+    <path d="M708 206 H810" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M800 196 L812 206 L800 216" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="834" y="128" width="230" height="78" rx="14" fill="#eaf8ee" stroke="#74bd82"/>
+    <text x="890" y="176" font-size="20" font-weight="700" fill="#235c31">可采集确认</text>
+    <rect x="834" y="236" width="230" height="78" rx="14" fill="#fdecec" stroke="#f08a8a"/>
+    <text x="884" y="284" font-size="20" font-weight="700" fill="#7f1d1d">阻断或复核</text>
+  </g>
+</svg>
