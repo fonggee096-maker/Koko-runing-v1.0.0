@@ -50,8 +50,9 @@ Temu 来源默认 `reference_only`，不能直接进入店小秘采集。禁售�
 本次交付包证明：
 
 - Temu 样本不会误入采集队列；
-- Amazon pass 样本可以进入店小秘 dry-run queue；
+- Amazon 样本即使基础同款和视觉证据通过，也必须通过 active acceptance scenario 才能进入店小秘 dry-run queue；
 - 假同款 1688 候选会被挡住；
+- 验收字段不满足时，Koko 会输出放弃/复核原因，而不是硬凑推荐采集；
 - 用户可以看到每个结论的证据路径；
 - 交付边界清楚标明为 dry-run/offline fixture。
 

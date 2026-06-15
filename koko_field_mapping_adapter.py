@@ -73,6 +73,10 @@ ALIASES: dict[str, tuple[str, ...]] = {
     "shop_url": ("shop_url", "店铺链接"),
     "match_confidence": ("match_confidence", "confidence", "置信度"),
     "match_type": ("match_type", "匹配类型"),
+    "variant_count": ("variant_count", "variation_count", "variants", "变体数", "子体数"),
+    "seller_count": ("seller_count", "seller_num", "sellerCount", "卖家数", "卖家数量"),
+    "days_since_listing": ("days_since_listing", "listed_days", "上架天数"),
+    "temu_competition_count": ("temu_competition_count", "temu_same_count", "temu_exact_same_count", "Temu同款数"),
 }
 
 AMAZON_SOURCE_METRIC_FIELDS: dict[str, tuple[str, ...]] = {
@@ -93,6 +97,10 @@ AMAZON_SOURCE_METRIC_FIELDS: dict[str, tuple[str, ...]] = {
     "potential_index": ("产品潜力指数", "potential_index"),
     "seller_nationality": ("卖家国籍", "seller_nationality"),
     "listed_at": ("上架时间", "listed_at"),
+    "days_since_listing": ("上架天数", "days_since_listing", "listed_days"),
+    "variant_count": ("变体数", "子体数", "variant_count", "variation_count", "variants"),
+    "seller_count": ("卖家数", "卖家数量", "seller_count", "seller_num", "sellerCount"),
+    "temu_competition_count": ("Temu同款数", "temu_competition_count", "temu_same_count", "temu_exact_same_count"),
 }
 
 TEMU_TREND_METRIC_FIELDS: dict[str, tuple[str, ...]] = {

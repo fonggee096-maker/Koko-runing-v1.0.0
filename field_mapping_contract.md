@@ -200,7 +200,7 @@ Aliprice reverse lookup output only creates Amazon cross-validation evidence. It
 
 ## 1688 Supplier Candidate
 
-1688 image search or MCP candidate output normalizes to Koko `supplier_candidate`.
+1688 direct image-search crawler output normalizes to Koko `supplier_candidate`.
 
 | Raw field aliases | Koko standard field | Status | Notes |
 |---|---|---|---|
@@ -215,7 +215,50 @@ Aliprice reverse lookup output only creates Amazon cross-validation evidence. It
 | `city`, `城市`, `发货城市` | `city` | optional | Fixture uses `深圳`. |
 | `company_name`, `供应商`, `公司名称` | `company_name` | optional | Fixture-only supplier name, no real account data. |
 | `shop_url`, `店铺链接` | `shop_url` | optional | Fixture evidence URL. |
-| live MCP search ranking metadata | `search_trace` | pending_mapping | Real MCP/live result schema remains unverified. |
+| live crawler search ranking metadata | `search_trace` | pending_mapping | Direct crawler result shape is normalized before Koko decision logic. |
+
+## Acceptance Gates
+
+Koko acceptance gates are scenario-level validation contracts. They are not hardcoded to a single user's task.
+
+The generic evaluator is:
+
+- `koko_acceptance_gate.evaluate_acceptance_gate`
+- `koko_acceptance_gate.load_acceptance_scenario`
+
+Each scenario defines its own criteria list. Criteria can read normalized `source`, `supplier`, `decision`, and external `context` fields. Supported criterion families include:
+
+- numeric ranges such as sales, price, seller count, variant count, and competition count
+- listing age windows from either `days_since_listing` or `listed_at`
+- allowed enum values such as fulfillment mode
+- include/exclude text terms for category, function, and risk filters
+- supplier presence and exact same-product gate status
+- estimated supplier-cost margin
+- manual or visual review requirements
+
+The 2026-06-13 high-threshold user test is represented as preset `USER_TEST_20260613_SCENARIO`. It includes monthly sales 600-3000, listing age <=90 days, variant count <=3, Temu competition <=2, seller count >=2, 1688 same-product evidence, profit opportunity, functional/non-aesthetic product checks, and manual visual review for logo/patent risk.
+
+This preset is also stored as a runtime config:
+
+- `acceptance_scenarios/user_test_20260613_high_threshold_selection.json`
+
+This preset is only one scenario. Other users can define different acceptance fields and thresholds without changing the core decision engine. Runtime scripts evaluate the configured `ACTIVE_ACCEPTANCE_SCENARIOS` list and attach every scenario result to the decision.
+
+Acceptance gate output is attached to decisions under:
+
+```json
+{
+  "acceptance_gates": {
+    "scenario_id": {
+      "status": "pass | review | reject | blocked",
+      "criteria": {},
+      "summary": {}
+    }
+  }
+}
+```
+
+Missing hard evidence should normally produce `review`, not `pass`. Missing supplier evidence can produce `blocked`. The report layer must show these gate reasons in operating language instead of asking users to inspect raw JSON.
 
 ## Dianxiaomi Dry-Run Queue Item
 
@@ -238,7 +281,7 @@ Koko `decision` plus `supplier_candidate` builds a Dianxiaomi dry-run queue item
 
 ## Residual Pending Mapping
 
-There are residual `pending_mapping` items for Aliprice provider trace fields, live 1688/MCP ranking metadata, and Dianxiaomi import/queue payload fields. These are intentionally not guessed in this offline layer.
+There are residual `pending_mapping` items for Aliprice provider trace fields, direct 1688 crawler ranking metadata, and Dianxiaomi import/queue payload fields. These are intentionally not guessed in this offline layer.
 
 ## Offline package evidence notes
 

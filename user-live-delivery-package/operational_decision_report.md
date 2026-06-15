@@ -1,0 +1,283 @@
+# Koko Running 运营决策报告
+
+## 结论摘要
+
+- 当前状态：部分完成（内部状态：`partial`）。
+- 推荐采集：`0`。
+- 人工复核：`36`。
+- 放弃：`4`。
+- 仅供参考：`1`。
+- 店小秘状态：已阻断；未自动发布。
+
+## 任务与模型
+
+- 任务类目：high-threshold functional product selection
+- 参数模型：`high_growth` / 高增长模型
+- 模型迁移状态：confirmed。
+- Sorftime 未确认支持字段数：`10`。
+
+## 推荐采集
+
+- 暂无。
+
+## 人工复核
+
+- `B0H3N5SBWG`：ARSTPEOE Under Sink Organizer - 2 Packs Multi-Purpose Pull-Out Storage Organizers, Slide out Pull out Cabinet Organizer Shelf, Storage for Kitchen Bathroom
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `-$11.67`，净利率 `-0.7785`，Amazon 价 `$14.99`，1688 价 `¥47`。
+  - 1688：同款门禁 不通过，供应商 `1049054038235`，证据 `out/live_contact_sheets/B0H3N5SBWG_1049054038235.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 3243，需求验证较充分。; 评分 4.4，用户反馈健康。
+- `B0H3N5SBWG`：ARSTPEOE Under Sink Organizer - 2 Packs Multi-Purpose Pull-Out Storage Organizers, Slide out Pull out Cabinet Organizer Shelf, Storage for Kitchen Bathroom
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `-$11.39`，净利率 `-0.7598`，Amazon 价 `$14.99`，1688 价 `¥45`。
+  - 1688：同款门禁 不通过，供应商 `1007623826270`，证据 `out/live_contact_sheets/B0H3N5SBWG_1007623826270.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 3243，需求验证较充分。; 评分 4.4，用户反馈健康。
+- `B0GJZMYNMF`：46 in 1 Magnetic Ratchet Screwdriver Set, Multi-Bit Screwdriver Kit, Nut Driver Set, Detachable Ratchet Handle with Storage Case, Repair Tool Kit for Furniture, Computer, Bicycle
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$9.06`，净利率 `0.318`，Amazon 价 `$28.49`，1688 价 `¥43`。
+  - 1688：同款门禁 不通过，供应商 `1034358706712`，证据 `out/live_contact_sheets/B0GJZMYNMF_1034358706712.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 3319，需求验证较充分。; 评分 4.6，用户反馈健康。
+- `B0GJZMYNMF`：46 in 1 Magnetic Ratchet Screwdriver Set, Multi-Bit Screwdriver Kit, Nut Driver Set, Detachable Ratchet Handle with Storage Case, Repair Tool Kit for Furniture, Computer, Bicycle
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$11`，净利率 `0.3861`，Amazon 价 `$28.49`，1688 价 `¥29`。
+  - 1688：同款门禁 不通过，供应商 `973450829792`，证据 `out/live_contact_sheets/B0GJZMYNMF_973450829792.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 3319，需求验证较充分。; 评分 4.6，用户反馈健康。
+- `B0GF128CP8`：Aluvor Shower Drain Hair Catcher Bathtub Drain Cover Shower Protector for Pop-Up & Regular Drains
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$0.24`，净利率 `0.024`，Amazon 价 `$9.99`，1688 价 `¥30`。
+  - 1688：同款门禁 不通过，供应商 `935950656855`，证据 `out/live_contact_sheets/B0GF128CP8_935950656855.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 6158，需求验证较充分。; 评分 4.4，用户反馈健康。
+- `B0GF128CP8`：Aluvor Shower Drain Hair Catcher Bathtub Drain Cover Shower Protector for Pop-Up & Regular Drains
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$4.19`，净利率 `0.4194`，Amazon 价 `$9.99`，1688 价 `¥1.6`。
+  - 1688：同款门禁 不通过，供应商 `585562365974`，证据 `out/live_contact_sheets/B0GF128CP8_585562365974.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 6158，需求验证较充分。; 评分 4.4，用户反馈健康。
+- `B0GKFN7K3Z`：Tub Stopper 2PCS,Bathtub Drain Stopper,6 inches Bathtub Tub Drain Cover Stopper,Silicone Drain Plug,Kitchen Bathroom Hair Water Shower Stopper,Large Bathroom Laundry Accessories (Grey/White)
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `-$3.21`，净利率 `-0.8106`，Amazon 价 `$3.96`，1688 价 `¥20`。
+  - 1688：同款门禁 不通过，供应商 `823233558104`，证据 `out/live_contact_sheets/B0GKFN7K3Z_823233558104.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 5242，需求验证较充分。; 评分 4.6，用户反馈健康。
+- `B0GKFN7K3Z`：Tub Stopper 2PCS,Bathtub Drain Stopper,6 inches Bathtub Tub Drain Cover Stopper,Silicone Drain Plug,Kitchen Bathroom Hair Water Shower Stopper,Large Bathroom Laundry Accessories (Grey/White)
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `-$0.6`，净利率 `-0.1515`，Amazon 价 `$3.96`，1688 价 `¥1.2`。
+  - 1688：同款门禁 不通过，供应商 `1036964541965`，证据 `out/live_contact_sheets/B0GKFN7K3Z_1036964541965.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 5242，需求验证较充分。; 评分 4.6，用户反馈健康。
+- `B0GYD5X9SC`：Car Seat Gap Filler 2 Pack, Upgraded 3-in-1 Car Seat Gap Plug Organizer with Storage Slot & Hook, Universal Fit No-Drop Seat Side Gap Seam Filler Between Seat & Console for Car, SUV, Truck
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$8.55`，净利率 `0.5032`，Amazon 价 `$16.99`，1688 价 `¥2.5`。
+  - 1688：同款门禁 不通过，供应商 `1054038252015`，证据 `out/live_contact_sheets/B0GYD5X9SC_1054038252015.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 3122，需求验证较充分。; 产品潜力指数为负，不能自动通过。
+- `B0GYD5X9SC`：Car Seat Gap Filler 2 Pack, Upgraded 3-in-1 Car Seat Gap Plug Organizer with Storage Slot & Hook, Universal Fit No-Drop Seat Side Gap Seam Filler Between Seat & Console for Car, SUV, Truck
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$8.55`，净利率 `0.5032`，Amazon 价 `$16.99`，1688 价 `¥2.5`。
+  - 1688：同款门禁 不通过，供应商 `821470393164`，证据 `out/live_contact_sheets/B0GYD5X9SC_821470393164.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 3122，需求验证较充分。; 产品潜力指数为负，不能自动通过。
+- `B0G37T8487`：Car Seat Gap Filler 2 Pack, Built-in Storage Slot & Seat Belt Pass-Through Design, No-Readjust Gap Blocker Organizer for SUV Truck Sedan, Universal Fit Car Interior Accessories
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$3.44`，净利率 `0.313`，Amazon 价 `$10.99`，1688 价 `¥2.5`。
+  - 1688：同款门禁 不通过，供应商 `1054038252015`，证据 `out/live_contact_sheets/B0G37T8487_1054038252015.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 645，需求验证较充分。; 评分 4.6，用户反馈健康。
+- `B0G37T8487`：Car Seat Gap Filler 2 Pack, Built-in Storage Slot & Seat Belt Pass-Through Design, No-Readjust Gap Blocker Organizer for SUV Truck Sedan, Universal Fit Car Interior Accessories
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$3.44`，净利率 `0.313`，Amazon 价 `$10.99`，1688 价 `¥2.5`。
+  - 1688：同款门禁 不通过，供应商 `978525672013`，证据 `out/live_contact_sheets/B0G37T8487_978525672013.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 645，需求验证较充分。; 评分 4.6，用户反馈健康。
+- `B0GTZJS1YS`：BESTKEE Car Seat Gap Filler 2 Pack, No Drop Seat Gap Plug with Dual Storage Slots, Blocks Phones Keys Coins, Flexible EVA Console Gap Filler Auto Accessories for Cars SUVs Trucks
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$3.03`，净利率 `0.3033`，Amazon 价 `$9.99`，1688 价 `¥2.5`。
+  - 1688：同款门禁 不通过，供应商 `1054038252015`，证据 `out/live_contact_sheets/B0GTZJS1YS_1054038252015.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 538，需求验证较充分。; 评分 4.8，用户反馈健康。
+- `B0GTZJS1YS`：BESTKEE Car Seat Gap Filler 2 Pack, No Drop Seat Gap Plug with Dual Storage Slots, Blocks Phones Keys Coins, Flexible EVA Console Gap Filler Auto Accessories for Cars SUVs Trucks
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$3.03`，净利率 `0.3033`，Amazon 价 `$9.99`，1688 价 `¥2.5`。
+  - 1688：同款门禁 不通过，供应商 `978525672013`，证据 `out/live_contact_sheets/B0GTZJS1YS_978525672013.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 538，需求验证较充分。; 评分 4.8，用户反馈健康。
+- `B0GRTHYGL6`：2-in-1 Steering Wheel Tray Table Desk & Car Seat Gap Filler Organizer | Carbon Fiber Finish, Foldable Adjustable, Multi-use for Laptop Work, Eating and Storage, Gift for Truck / Tesla or SUV Owners
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `-$14.22`，净利率 `-0.3647`，Amazon 价 `$38.99`，1688 价 `¥260`。
+  - 1688：同款门禁 不通过，供应商 `1056956546790`，证据 `out/live_contact_sheets/B0GRTHYGL6_1056956546790.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 338，需求验证较充分。; 评分 4.4，用户反馈健康。
+- `B0GRTHYGL6`：2-in-1 Steering Wheel Tray Table Desk & Car Seat Gap Filler Organizer | Carbon Fiber Finish, Foldable Adjustable, Multi-use for Laptop Work, Eating and Storage, Gift for Truck / Tesla or SUV Owners
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$13.56`，净利率 `0.3478`，Amazon 价 `$38.99`，1688 价 `¥60`。
+  - 1688：同款门禁 不通过，供应商 `1028095734031`，证据 `out/live_contact_sheets/B0GRTHYGL6_1028095734031.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 338，需求验证较充分。; 评分 4.4，用户反馈健康。
+- `B0H3FD31HB`：Car Seat Gap Filler Set of 2, Premium Interior Car Accessories, Multifunctional Car Storage Solution with Non-Slip Design, Fits Most Vehicles (Dark)
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$7.07`，净利率 `0.4745`，Amazon 价 `$14.9`，1688 价 `¥2.5`。
+  - 1688：同款门禁 不通过，供应商 `1054038252015`，证据 `out/live_contact_sheets/B0H3FD31HB_1054038252015.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 302，需求验证较充分。; 产品潜力指数为负，不能自动通过。
+- `B0H3FD31HB`：Car Seat Gap Filler Set of 2, Premium Interior Car Accessories, Multifunctional Car Storage Solution with Non-Slip Design, Fits Most Vehicles (Dark)
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$7.07`，净利率 `0.4745`，Amazon 价 `$14.9`，1688 价 `¥2.5`。
+  - 1688：同款门禁 不通过，供应商 `978525672013`，证据 `out/live_contact_sheets/B0H3FD31HB_978525672013.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 302，需求验证较充分。; 产品潜力指数为负，不能自动通过。
+- `B0GYWXYZVZ`：Double Sided Dematting Comb for Cats & Dogs, Undercoat Rake, Safe Deshedding Grooming Tool, Gentle Matt Remover Detangler for Long Thick Haired Pets, Ergonomic Pet Grooming Brush (Black)
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$4.58`，净利率 `0.3526`，Amazon 价 `$12.99`，1688 价 `¥35.8`。
+  - 1688：同款门禁 不通过，供应商 `746075206487`，证据 `out/live_contact_sheets/B0GYWXYZVZ_746075206487.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 2507，需求验证较充分。; 评分 3.3 偏低，存在品质或体验风险。
+- `B0GYWXYZVZ`：Double Sided Dematting Comb for Cats & Dogs, Undercoat Rake, Safe Deshedding Grooming Tool, Gentle Matt Remover Detangler for Long Thick Haired Pets, Ergonomic Pet Grooming Brush (Black)
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$8.3`，净利率 `0.639`，Amazon 价 `$12.99`，1688 价 `¥9`。
+  - 1688：同款门禁 不通过，供应商 `849126448664`，证据 `out/live_contact_sheets/B0GYWXYZVZ_849126448664.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 2507，需求验证较充分。; 评分 3.3 偏低，存在品质或体验风险。
+- `B0GQXJNQTF`：Pet Hair Removal Glove for Dogs & Cats, Sankell Upgraded Reusable Electrostatic Pet Hair Remover Glove, Magic Brush Mitt Tool for Couch, Furniture, Bed, Clothing, Carpet, Car Seat
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$3.67`，净利率 `0.2448`，Amazon 价 `$14.99`，1688 价 `¥21.95`。
+  - 1688：同款门禁 不通过，供应商 `1058671504550`，证据 `out/live_contact_sheets/B0GQXJNQTF_1058671504550.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 1497，需求验证较充分。; 产品潜力指数为负，不能自动通过。
+- `B0GQXJNQTF`：Pet Hair Removal Glove for Dogs & Cats, Sankell Upgraded Reusable Electrostatic Pet Hair Remover Glove, Magic Brush Mitt Tool for Couch, Furniture, Bed, Clothing, Carpet, Car Seat
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$6.4`，净利率 `0.427`，Amazon 价 `$14.99`，1688 价 `¥2.3`。
+  - 1688：同款门禁 不通过，供应商 `1038855252358`，证据 `out/live_contact_sheets/B0GQXJNQTF_1038855252358.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 1497，需求验证较充分。; 产品潜力指数为负，不能自动通过。
+- `B0GTWW2H17`：CrievCat Upgraded Pet Hair Removal Gloves with Snug Elastic Wrist – Electrostatic Five-Finger Reusable Fur Remover for Cats & Dogs, Effortless Cleaning Tool for Couch, Carpet, Clothing & Car Seats
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$2.78`，净利率 `0.3092`，Amazon 价 `$8.99`，1688 价 `¥6.5`。
+  - 1688：同款门禁 不通过，供应商 `1019536957152`，证据 `out/live_contact_sheets/B0GTWW2H17_1019536957152.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 1251，需求验证较充分。; 评分 3.2 偏低，存在品质或体验风险。
+- `B0GTWW2H17`：CrievCat Upgraded Pet Hair Removal Gloves with Snug Elastic Wrist – Electrostatic Five-Finger Reusable Fur Remover for Cats & Dogs, Effortless Cleaning Tool for Couch, Carpet, Clothing & Car Seats
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$1.96`，净利率 `0.218`，Amazon 价 `$8.99`，1688 价 `¥12.35`。
+  - 1688：同款门禁 不通过，供应商 `1054170040493`，证据 `out/live_contact_sheets/B0GTWW2H17_1054170040493.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 1251，需求验证较充分。; 评分 3.2 偏低，存在品质或体验风险。
+- `B0GKTQYYRP`：Animal Handling Gloves Size M Fit for Women & Small Hands Bite Proof Double Leather Reinforced Padding Dog,Cat Scratch,Bird Handling Falconry Gloves Grabbing Reptile Squirrel Snake Bite 16in
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$7.24`，净利率 `0.3516`，Amazon 价 `$20.59`，1688 价 `¥16`。
+  - 1688：同款门禁 不通过，供应商 `737659991654`，证据 `out/live_contact_sheets/B0GKTQYYRP_737659991654.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 797，需求验证较充分。; 评分 4.4，用户反馈健康。
+- `B0GKTQYYRP`：Animal Handling Gloves Size M Fit for Women & Small Hands Bite Proof Double Leather Reinforced Padding Dog,Cat Scratch,Bird Handling Falconry Gloves Grabbing Reptile Squirrel Snake Bite 16in
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$6.82`，净利率 `0.3312`，Amazon 价 `$20.59`，1688 价 `¥19`。
+  - 1688：同款门禁 不通过，供应商 `572065105759`，证据 `out/live_contact_sheets/B0GKTQYYRP_572065105759.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 797，需求验证较充分。; 评分 4.4，用户反馈健康。
+- `B0H1G3WJD7`：Upgraded Pet Hair Removal Gloves for Cats & Dogs, Five-Finger Electrostatic Reusable Magic Brush for Effortless Pet Hair Remover Tool on Carpet, Clothing, Laundry, Couch, Car Seat (Black)
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$10.57`，净利率 `0.5288`，Amazon 价 `$19.99`，1688 价 `¥1.8`。
+  - 1688：同款门禁 不通过，供应商 `1055862701073`，证据 `out/live_contact_sheets/B0H1G3WJD7_1055862701073.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 773，需求验证较充分。; 评分 1.6 偏低，存在品质或体验风险。
+- `B0H1G3WJD7`：Upgraded Pet Hair Removal Gloves for Cats & Dogs, Five-Finger Electrostatic Reusable Magic Brush for Effortless Pet Hair Remover Tool on Carpet, Clothing, Laundry, Couch, Car Seat (Black)
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$9.92`，净利率 `0.4962`，Amazon 价 `$19.99`，1688 价 `¥6.5`。
+  - 1688：同款门禁 不通过，供应商 `1019536957152`，证据 `out/live_contact_sheets/B0H1G3WJD7_1019536957152.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 773，需求验证较充分。; 评分 1.6 偏低，存在品质或体验风险。
+- `B0H15Q8S7S`：Pure Path Pet Hair Remover Glove, Electrostatic Pet Hair Remover Glove for Dogs and Cats, Cat Hair Removal Brush, Pet Grooming Supplies for Clothing, Couch, Carpet, Car Seat, Bed, Laundry (1Pc)
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$12.76`，净利率 `0.798`，Amazon 价 `$15.99`，1688 价 `¥1.8`。
+  - 1688：同款门禁 不通过，供应商 `1055862701073`，证据 `out/live_contact_sheets/B0H15Q8S7S_1055862701073.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 741，需求验证较充分。; 评分 2.5 偏低，存在品质或体验风险。
+- `B0H15Q8S7S`：Pure Path Pet Hair Remover Glove, Electrostatic Pet Hair Remover Glove for Dogs and Cats, Cat Hair Removal Brush, Pet Grooming Supplies for Clothing, Couch, Carpet, Car Seat, Bed, Laundry (1Pc)
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$12.89`，净利率 `0.8061`，Amazon 价 `$15.99`，1688 价 `¥0.9`。
+  - 1688：同款门禁 不通过，供应商 `851539719629`，证据 `out/live_contact_sheets/B0H15Q8S7S_851539719629.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 741，需求验证较充分。; 评分 2.5 偏低，存在品质或体验风险。
+- `B003TFE7ZM`：Flexzilla Garden Hose 5/8 in. x 50 ft., Lightweight All-Weather Water Hose, Durable and Flexible, Leak-Free Connections
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$8.42`，净利率 `0.2107`，Amazon 价 `$39.97`，1688 价 `¥100`。
+  - 1688：同款门禁 不通过，供应商 `1046272079777`，证据 `out/live_contact_sheets/B003TFE7ZM_1046272079777.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 113307，需求验证较充分。; 评分 4.4，用户反馈健康。
+- `B003TFE7ZM`：Flexzilla Garden Hose 5/8 in. x 50 ft., Lightweight All-Weather Water Hose, Durable and Flexible, Leak-Free Connections
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$22.22`，净利率 `0.5559`，Amazon 价 `$39.97`，1688 价 `¥0.68`。
+  - 1688：同款门禁 不通过，供应商 `1045779163843`，证据 `out/live_contact_sheets/B003TFE7ZM_1045779163843.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 113307，需求验证较充分。; 评分 4.4，用户反馈健康。
+- `B0DZSGDYXG`：Flexi Hose Expandable Garden Hose with 8 Function Nozzle, 100FT - Lightweight Retractable Garden Hose, Water Hose - No-Kink Flexibility, 3/4 Inch Solid Brass Fittings and Double Latex Core
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$51.56`，净利率 `0.573`，Amazon 价 `$89.99`，1688 价 `¥54.45`。
+  - 1688：同款门禁 不通过，供应商 `788000540759`，证据 `out/live_contact_sheets/B0DZSGDYXG_788000540759.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 52275，需求验证较充分。; 评分 4.3，用户反馈健康。
+- `B0DZSGDYXG`：Flexi Hose Expandable Garden Hose with 8 Function Nozzle, 100FT - Lightweight Retractable Garden Hose, Water Hose - No-Kink Flexibility, 3/4 Inch Solid Brass Fittings and Double Latex Core
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$54.26`，净利率 `0.603`，Amazon 价 `$89.99`，1688 价 `¥35`。
+  - 1688：同款门禁 不通过，供应商 `980092444946`，证据 `out/live_contact_sheets/B0DZSGDYXG_980092444946.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 52275，需求验证较充分。; 评分 4.3，用户反馈健康。
+- `B0GWFN7Y8T`：Pocket Hose Ballistic 50 FT Expandable Garden Hose w/Pocket Pivot Swivel Connector, Anti-Burst Sleeve Reinforced with Bulletproof Fiber, Lightweight, No-Kink, Compact, UV-Protected, AS SEEN ON TV
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$33.14`，净利率 `0.5524`，Amazon 价 `$59.99`，1688 价 `¥22.5`。
+  - 1688：同款门禁 不通过，供应商 `586348387029`，证据 `out/live_contact_sheets/B0GWFN7Y8T_586348387029.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 38146，需求验证较充分。; 评分 4.3，用户反馈健康。
+- `B0GWFN7Y8T`：Pocket Hose Ballistic 50 FT Expandable Garden Hose w/Pocket Pivot Swivel Connector, Anti-Burst Sleeve Reinforced with Bulletproof Fiber, Lightweight, No-Kink, Compact, UV-Protected, AS SEEN ON TV
+  - 决策：等待用户确认 / 人工复核；下一步：`human_risk_review`。
+  - 利润：净利 `$27.93`，净利率 `0.4656`，Amazon 价 `$59.99`，1688 价 `¥60`。
+  - 1688：同款门禁 不通过，供应商 `988388107041`，证据 `out/live_contact_sheets/B0GWFN7Y8T_988388107041.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：命中高风险排除词；Koko 不能自动判定为通过; Amazon 月销量 38146，需求验证较充分。; 评分 4.3，用户反馈健康。
+
+## 放弃
+
+- `B0H4J4V8TY`：Rerennco Upgraded Jet Nozzle for Garden Hose Power Washer Wand Hydro Jet High Pressure Washer Tools with 2 Different Nozzles and Hose Quick Connectors
+  - 决策：不通过 / 放弃；下一步：`do_not_collect`。
+  - 利润：净利 `$19.3`，净利率 `0.5522`，Amazon 价 `$34.95`，1688 价 `¥25`。
+  - 1688：同款门禁 不通过，供应商 `783463707456`，证据 `out/live_contact_sheets/B0H4J4V8TY_783463707456.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：Amazon 月销量 7357，需求验证较充分。; 评分 5.0，用户反馈健康。; 产品潜力指数为负，不能自动通过。
+- `B0H4J4V8TY`：Rerennco Upgraded Jet Nozzle for Garden Hose Power Washer Wand Hydro Jet High Pressure Washer Tools with 2 Different Nozzles and Hose Quick Connectors
+  - 决策：不通过 / 放弃；下一步：`do_not_collect`。
+  - 利润：净利 `$20.96`，净利率 `0.5997`，Amazon 价 `$34.95`，1688 价 `¥13`。
+  - 1688：同款门禁 不通过，供应商 `618291817815`，证据 `out/live_contact_sheets/B0H4J4V8TY_618291817815.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：Amazon 月销量 7357，需求验证较充分。; 评分 5.0，用户反馈健康。; 产品潜力指数为负，不能自动通过。
+- `B07HF6YDYV`：AUTOMAN-Garden-Hose-Nozzle, ABS Water Spray Nozzle with 7 Adjustable Watering Patterns, Slip Resistant for Watering Plants, Lawn& Garden, Washing Cars, Cleaning, Showering Pets & Outdoor Fun.
+  - 决策：不通过 / 放弃；下一步：`do_not_collect`。
+  - 利润：净利 `$1.81`，净利率 `0.2013`，Amazon 价 `$8.99`，1688 价 `¥5.5`。
+  - 1688：同款门禁 不通过，供应商 `675912822912`，证据 `out/live_contact_sheets/B07HF6YDYV_675912822912.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：Amazon 月销量 68975，需求验证较充分。; 产品潜力指数为负，不能自动通过。
+- `B07HF6YDYV`：AUTOMAN-Garden-Hose-Nozzle, ABS Water Spray Nozzle with 7 Adjustable Watering Patterns, Slip Resistant for Watering Plants, Lawn& Garden, Washing Cars, Cleaning, Showering Pets & Outdoor Fun.
+  - 决策：不通过 / 放弃；下一步：`do_not_collect`。
+  - 利润：净利 `$0.21`，净利率 `0.0234`，Amazon 价 `$8.99`，1688 价 `¥17`。
+  - 1688：同款门禁 不通过，供应商 `1036567081148`，证据 `out/live_contact_sheets/B07HF6YDYV_1036567081148.html`。
+  - 风险：合规复核 人工复核，验收 不通过。
+  - 原因：Amazon 月销量 68975，需求验证较充分。; 产品潜力指数为负，不能自动通过。
+
+## Temu 趋势参考
+
+- `601102330899317`：1pc/2pcs/4pcs Elastic Waist Belt Adjustable Buckle-Free Belt, Suitable for Jeans, Invisible Stretch Belt, Unisex, Slim Waist-Buckle-Free Comfortable Design, Adjustable And Elastic, Perfect for Jeans And Pants-Enhance You
+  - 决策：仅供参考 / 仅供参考；下一步：`trend_report_only`。
+  - 利润：净利 `未知`，净利率 `未知`，Amazon 价 `$1.71`，1688 价 `未知`。
+  - 1688：同款门禁 not_applicable，供应商 `无`，证据 `无`。
+  - 风险：合规复核 未知，验收 通过。
+  - 原因：Temu 月销量 12728、累计销量 81000，可用于趋势参考。; Temu 在 v1.0.0 只能作为趋势参考，不能进入店小秘采集队列。
+
+## 下一步动作
+
+- 人工复核任务数：`100`。
+- 复核任务类型：`{"1688_image_same_product_review": 40, "compliance_logo_patent_eu_review": 20, "estimated_field_manual_verification": 40}`。
+- 只有 `decision=pass` 且 `collection_eligibility=eligible` 的 Amazon 商品可以进入店小秘采集。
+- Temu 来源只做趋势参考，禁止直接进入采集。

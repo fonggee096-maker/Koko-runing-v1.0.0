@@ -4,24 +4,45 @@
   "intended_recipient": "shirley_lao_fang_acceptance",
   "mode": "live",
   "dry_run": false,
-  "blocked": false,
-  "status": "completed",
+  "blocked": true,
+  "status": "partial",
   "live_network_called": true,
-  "live_business_actions_executed": true,
-  "live_collection_result": "completed",
-  "amazon_sample_count": 5,
-  "sample_limit": 5,
+  "live_business_actions_executed": false,
+  "live_collection_result": "blocked",
+  "active_acceptance_scenarios": [
+    {
+      "scenario_id": "user_test_20260613_high_threshold_selection",
+      "scenario_name": "2026-06-13 high-threshold functional product selection",
+      "criterion_count": 12,
+      "criterion_ids": [
+        "monthly_sales_600_3000",
+        "listed_within_90_days",
+        "functional_non_aesthetic_product",
+        "qualification_risk_exclusion",
+        "ip_logo_patent_visual_review",
+        "variant_count_le_3",
+        "fulfillment_fba_fbm_only",
+        "seller_count_ge_2",
+        "temu_competition_0_2",
+        "supplier_present",
+        "1688_exact_same_supplier",
+        "profit_opportunity"
+      ]
+    }
+  ],
+  "amazon_sample_count": 20,
+  "sample_limit": 20,
   "dianxiaomi_handoff_payload": "out/dianxiaomi_handoff_payload.json",
   "scene6_collection_queue": "out/koko_scene6_collection_queue.json",
-  "scene6_preconfirm_result": "out/koko_scene6_preconfirm_result.json",
-  "scene6_preconfirm_report": "out/koko_scene6_preconfirm_report.md",
-  "webui_entrypoint": "webui/review_workbench.html",
-  "webui_server": "scripts/koko_review_webui_server.py",
-  "webui_readme": "webui/README.md",
-  "webui_approval_state": "out/koko_review_approval_state.json",
-  "webui_selected_collection_queue": "out/koko_review_selected_collection_queue.json",
+  "scene6_preconfirm_result": "",
+  "scene6_preconfirm_report": "",
+  "manual_review_worklist": "out/manual_review_worklist.json",
+  "manual_review_task_count": 100,
   "source_result_path": "out/koko_v100_live_value_loop_result.json",
   "source_report_path": "out/koko_v100_live_value_loop_report.md",
+  "operational_decision_report_path": "out/koko_v100_operational_decision_report.md",
+  "task_intent_path": "out/task_intent.json",
+  "search_strategy_path": "out/search_strategy.json",
   "recommended_collection": [],
   "reference_only": [
     {
@@ -30,36 +51,20 @@
       "queue_eligible": false
     }
   ],
-  "blockers": [],
+  "blockers": [
+    "manual_review_required_no_pass_for_dianxiaomi_collection: review 商品不能进入店小秘采集队列，必须先完成同款、合规、估算字段或利润人工复核。",
+    "live_sample_limit_reached_no_pass",
+    "manual_review_required_no_pass_for_dianxiaomi_collection: review 商品不能进入店小秘采集队列，必须先完成同款、合规、估算字段或利润人工复核。"
+  ],
   "user_action_required": [
-    "进入下一步：用户可读交付收口，整理 Koko Running v1.0.0 live 交付结论、边界和后续优化项。"
+    "先完成 manual_review_worklist 中的复核项；只有复核后变为 pass 且 collection_eligibility=eligible 的 Amazon 商品才能进入店小秘队列。",
+    "先完成 manual_review_worklist 中的复核项；只有复核后变为 pass 且 collection_eligibility=eligible 的 Amazon 商品才能进入店小秘队列。"
   ],
   "secret_values_printed": false,
   "acceptance_boundary": {
     "temu_reference_only": true,
     "no_publish": true,
     "no_secret_values": true,
-    "shirley_final_judgment_required": true,
-    "live_collection_completed": true,
-    "test_collection_items_cleaned_up_by_user": true
-  },
-  "dianxiaomi_handoff": "completed",
-  "scene6_confirmed_live_result": "out/koko_scene6_confirmed_live_result.json",
-  "scene6_confirmed_live_report": "out/koko_scene6_confirmed_live_report.md",
-  "confirmed_live_summary": {
-    "selected_count": 6,
-    "processed_count": 6,
-    "collection_attempted": true,
-    "publish_attempted": false,
-    "all_items_ok": true,
-    "alerts_count": 0
-  },
-  "dianxiaomi_visibility_verification": {
-    "method": "user_observed_manual_confirmation_then_manual_cleanup",
-    "confirmed_by": "老方",
-    "result": "visible_confirmed_by_user_then_deleted_by_user",
-    "publish_attempted": false,
-    "current_dianxiaomi_state": "test_collection_items_deleted_by_user",
-    "note": "老方先确认“我看到了”，随后确认“我也已经把它们删了”。Shirley 不再做额外店小秘浏览器核验，避免多余操作。"
+    "shirley_final_judgment_required": true
   }
 }

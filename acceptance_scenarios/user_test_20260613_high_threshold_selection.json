@@ -1,0 +1,98 @@
+{
+  "scenario_id": "user_test_20260613_high_threshold_selection",
+  "scenario_name": "2026-06-13 high-threshold functional product selection",
+  "task_profile": {
+    "model_id": "high_growth",
+    "model": "高增长模型",
+    "category": "high-threshold functional product selection",
+    "exclusions": ["带电", "液体", "易碎", "儿童/母婴", "医疗健康", "强认证敏感词"],
+    "target_count": 20
+  },
+  "task_requirements": {
+    "min_product_count": 20,
+    "min_distinct_categories": 20,
+    "reject_duplicate_categories": true
+  },
+  "criteria": [
+    {
+      "id": "monthly_sales_600_3000",
+      "type": "number_range",
+      "paths": ["source.source_metrics.child_monthly_sales_midpoint"],
+      "min": 600,
+      "max": 3000
+    },
+    {
+      "id": "listed_within_90_days",
+      "type": "days_since_date_max",
+      "days_paths": ["source.source_metrics.days_since_listing", "source.days_since_listing"],
+      "date_paths": ["source.source_metrics.listed_at", "source.listed_at"],
+      "max_days": 90
+    },
+    {
+      "id": "functional_non_aesthetic_product",
+      "type": "enum_any",
+      "paths": ["source.source_metrics.functional_use_case_status"],
+      "allowed": ["pass"],
+      "missing_status": "review"
+    },
+    {
+      "id": "qualification_risk_exclusion",
+      "type": "text_terms",
+      "paths": ["source.title", "source.category"],
+      "exclude_any": ["toy", "baby", "kids", "children", "medical", "medicine", "supplement", "food", "cosmetic", "battery", "electric", "electrical", "usb", "led", "bluetooth", "wireless", "charger", "charge", "plug", "voltage", "lithium"]
+    },
+    {
+      "id": "ip_logo_patent_visual_review",
+      "type": "manual_review",
+      "evidence_paths": ["context.visual_ip_logo_patent_review"],
+      "default_status": "review",
+      "reason": "logo / patent / product-body IP risk requires visual review"
+    },
+    {
+      "id": "variant_count_le_3",
+      "type": "number_range",
+      "paths": ["source.source_metrics.variant_count", "source.variant_count"],
+      "max": 3
+    },
+    {
+      "id": "fulfillment_fba_fbm_only",
+      "type": "enum_any",
+      "paths": ["source.source_metrics.fulfillment_method_normalized", "source.source_metrics.fulfillment_method", "source.fulfillment_method"],
+      "allowed": ["FBA", "FBM", "AMZFBA"]
+    },
+    {
+      "id": "seller_count_ge_2",
+      "type": "number_range",
+      "paths": ["source.source_metrics.seller_count", "source.seller_count", "source.source_metrics.same_product_seller_count_estimated"],
+      "evidence_quality_paths": ["source.source_metrics.same_product_seller_count_evidence_quality"],
+      "estimated_status": "review",
+      "min": 2
+    },
+    {
+      "id": "temu_competition_0_2",
+      "type": "number_range",
+      "paths": ["context.temu_competition_count", "source.source_metrics.temu_competition_count", "source.source_metrics.temu_competition_count_estimated"],
+      "evidence_quality_paths": ["source.source_metrics.temu_competition_count_evidence_quality"],
+      "estimated_status": "review",
+      "max": 2
+    },
+    {
+      "id": "supplier_present",
+      "type": "supplier_present"
+    },
+    {
+      "id": "1688_exact_same_supplier",
+      "type": "exact_gate",
+      "paths": ["decision.exact_same_product_gate.gate_status", "decision.exact_same_product_gate.status"],
+      "pass_values": ["pass"]
+    },
+    {
+      "id": "profit_opportunity",
+      "type": "profit_margin_min",
+      "margin_paths": ["decision.pricing.net_margin", "decision.pricing.estimated_net_margin"],
+      "source_price_paths": ["source.price"],
+      "supplier_price_paths": ["supplier.price", "decision.pricing.supplier_price"],
+      "min_margin": 0.35
+    }
+  ]
+}

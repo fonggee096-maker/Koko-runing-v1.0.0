@@ -20,12 +20,12 @@ Not allowed:
 - It must not replace Koko's virtualized SKILL gates.
 - It must not be sold as Koko Running itself.
 
-## Koko 1688 Image Search MCP
+## Koko 1688 Image Search Direct Crawler
 
-Tool:
+Function:
 
 ```text
-koko_1688_image_search.search_1688_by_image
+ali1688_image_search_crawler_direct.search_1688_by_image_impl
 ```
 
 Boundary:

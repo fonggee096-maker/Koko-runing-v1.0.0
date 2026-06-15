@@ -39,7 +39,7 @@ Temu:
 
 1. Normalize Amazon as listing candidate.
 2. Normalize Temu as reference-only trend evidence.
-3. Recall 1688 supplier candidate through `koko_1688_image_search.search_1688_by_image`.
+3. Recall 1688 supplier candidate through direct `ali1688_image_search_crawler_direct.search_1688_by_image_impl`.
 4. Run exact same-product gate.
 5. Produce `pass`, `review`, `reject`, or `blocked`.
 6. Build Dianxiaomi dry-run queue only for Amazon + pass + eligible.

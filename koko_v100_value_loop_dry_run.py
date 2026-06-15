@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from copy import deepcopy
 from html import escape
@@ -21,6 +22,12 @@ from koko_field_mapping_adapter import (  # noqa: E402
     normalize_amazon_source,
     normalize_temu_reference,
 )
+from koko_acceptance_gate import (  # noqa: E402
+    acceptance_scenario_manifest,
+    evaluate_acceptance_gate,
+    load_acceptance_scenario,
+    summarize_acceptance_gates,
+)
 
 OUT_DIR = HERE / "out"
 CONTACT_SHEET_DIR = OUT_DIR / "contact_sheets"
@@ -30,6 +37,84 @@ RISK_KEYWORDS_PATH = HERE / "risk_exclusion_keywords.json"
 TEMU_RULES_PATH = HERE / "temu_filter_rules.json"
 PRICING_RULES_PATH = HERE / "pricing_rules.json"
 FIELD_MAPPING_FIXTURE_PATH = HERE / "fixtures" / "field_mapping_samples.json"
+ACCEPTANCE_SCENARIO_DIR = HERE / "acceptance_scenarios"
+ACTIVE_ACCEPTANCE_SCENARIOS = [
+    load_acceptance_scenario(ACCEPTANCE_SCENARIO_DIR / "user_test_20260613_high_threshold_selection.json")
+]
+
+CONTEXTUAL_REVIEW_RISK_KEYWORDS = {
+    "adapter",
+    "baby",
+    "bottle",
+    "bowl",
+    "car seat",
+    "child",
+    "children",
+    "container",
+    "cup",
+    "cutlery",
+    "cutting board",
+    "fan",
+    "food storage",
+    "fork",
+    "game",
+    "glass",
+    "infant",
+    "kid",
+    "kitchen",
+    "kitchenware",
+    "knife",
+    "light",
+    "lunch box",
+    "mug",
+    "plate",
+    "play",
+    "remote",
+    "spoon",
+    "tableware",
+    "toddler",
+    "toy",
+    "utensil",
+    "water bottle",
+    "wireless",
+}
+
+HARD_CONTEXT_PHRASES = {
+    "baby safe",
+    "child safe",
+    "food grade",
+    "food safe",
+    "infant safe",
+    "lead free",
+    "non-toxic",
+    "phthalate free",
+    "remote control",
+    "toy safety",
+    "toddler safe",
+}
+
+PASS_BLOCKING_RISK_FLAGS = {
+    "high_fba_fee_ratio",
+    "low_monthly_revenue",
+    "low_monthly_sales",
+    "low_rating",
+    "negative_potential_index",
+    "non_fba_fulfillment",
+}
+
+
+def pass_blocking_risk_flags(risk_flags: list[str] | tuple[str, ...] | None) -> list[str]:
+    return [flag for flag in list(risk_flags or []) if flag in PASS_BLOCKING_RISK_FLAGS]
+
+
+def title_contains_keyword(normalized_title: str, keyword: str) -> bool:
+    normalized_keyword = keyword.lower()
+    if not normalized_keyword:
+        return False
+    if normalized_keyword[0].isalnum() and normalized_keyword[-1].isalnum():
+        pattern = rf"(?<![a-z0-9]){re.escape(normalized_keyword)}(?![a-z0-9])"
+        return re.search(pattern, normalized_title) is not None
+    return normalized_keyword in normalized_title
 
 IDENTITY_CHECK_FIELDS: tuple[tuple[str, str], ...] = (
     ("pack_count", "pack/count/bundle composition"),
@@ -70,17 +155,25 @@ def scan_title_risk(title: str) -> dict[str, Any]:
     risk_contract = load_json_contract(RISK_KEYWORDS_PATH)
     normalized_title = f" {title.lower()} "
     matches: list[dict[str, str]] = []
+    contextual_matches: list[dict[str, str]] = []
     for category in risk_contract["categories"]:
         for keyword in category["keywords"]:
             normalized_keyword = keyword.lower()
-            if normalized_keyword in normalized_title:
-                matches.append(
-                    {
-                        "keyword": keyword,
-                        "category": category["category_id"],
-                        "risk_level": category.get("risk_level", risk_contract["default_risk_level"]),
-                    }
-                )
+            if not title_contains_keyword(normalized_title, normalized_keyword):
+                continue
+            match = {
+                "keyword": keyword,
+                "category": category["category_id"],
+                "risk_level": category.get("risk_level", risk_contract["default_risk_level"]),
+            }
+            if (
+                category["category_id"] == "implied_regulated_product_features"
+                and normalized_keyword in CONTEXTUAL_REVIEW_RISK_KEYWORDS
+                and normalized_keyword not in HARD_CONTEXT_PHRASES
+            ):
+                contextual_matches.append(match)
+                continue
+            matches.append(match)
     highest = "none"
     if any(match["risk_level"] == "high" for match in matches):
         highest = "high"
@@ -89,6 +182,7 @@ def scan_title_risk(title: str) -> dict[str, Any]:
     return {
         "title": title,
         "matched": matches,
+        "contextual_matches": contextual_matches,
         "risk_level": highest,
         "default_decision_effect": "review_or_reject" if matches else "allow_next_gate",
         "can_auto_pass": not matches,
@@ -790,6 +884,22 @@ def decide(source: dict[str, Any], supplier: dict[str, Any] | None = None) -> di
         "queue_eligible": False,
         "operational_judgment": "人工复核",
     }
+    decision["acceptance_gates"] = {}
+    if normalized["source_platform"] == "amazon":
+        for scenario in ACTIVE_ACCEPTANCE_SCENARIOS:
+            scenario_gate = evaluate_acceptance_gate(
+                source=normalized,
+                supplier=supplier,
+                decision={"exact_same_product_gate": gate, "pricing": pricing or {}},
+                scenario=scenario,
+                context={
+                    "visual_ip_logo_patent_review": "verified"
+                    if visual_evidence.get("visual_gate_status") == "pass"
+                    else None,
+                },
+            )
+            decision["acceptance_gates"][scenario["scenario_id"]] = scenario_gate
+    decision["acceptance_gate_summary"] = summarize_acceptance_gates(decision["acceptance_gates"])
     if normalized["source_platform"] == "temu":
         decision.update(
             {
@@ -821,7 +931,13 @@ def decide(source: dict[str, Any], supplier: dict[str, Any] | None = None) -> di
                 "operational_judgment": "放弃",
             }
         )
-    elif gate["status"] == "pass" and visual_evidence["visual_gate_status"] == "pass" and score["score"] >= 75 and not score["risk_flags"]:
+    elif (
+        gate["status"] == "pass"
+        and visual_evidence["visual_gate_status"] == "pass"
+        and score["score"] >= 75
+        and not pass_blocking_risk_flags(score["risk_flags"])
+        and decision["acceptance_gate_summary"]["status"] == "pass"
+    ):
         decision.update(
             {
                 "decision": "pass",
@@ -832,6 +948,21 @@ def decide(source: dict[str, Any], supplier: dict[str, Any] | None = None) -> di
                 "next_action": "collect_to_dianxiaomi_dry_run",
                 "queue_eligible": True,
                 "operational_judgment": "推荐采集",
+            }
+        )
+    elif gate["status"] == "pass" and visual_evidence["visual_gate_status"] == "pass" and decision["acceptance_gate_summary"]["status"] != "pass":
+        status = decision["acceptance_gate_summary"]["status"]
+        decision.update(
+            {
+                "decision": "blocked" if status == "blocked" else "reject" if status == "reject" else "review",
+                "collection_eligibility": "blocked" if status == "blocked" else "not_eligible" if status == "reject" else "needs_review",
+                "reasons": [
+                    "Active acceptance scenario did not pass; Koko cannot promote this item into collection.",
+                    *decision["acceptance_gate_summary"]["reasons"],
+                    *score["reasons"],
+                ],
+                "next_action": "collect_more_evidence" if status == "blocked" else "do_not_collect" if status == "reject" else "human_review",
+                "operational_judgment": "阻塞" if status == "blocked" else "放弃" if status == "reject" else "人工复核",
             }
         )
     elif gate["status"] == "review":
@@ -970,6 +1101,7 @@ def run_dry_run() -> dict[str, Any]:
         "live_network_called": False,
         "live_business_actions_executed": False,
         "field_mapping_validated": True,
+        "active_acceptance_scenarios": acceptance_scenario_manifest(ACTIVE_ACCEPTANCE_SCENARIOS),
         "normalized_records": normalized_records,
         "sources": [amazon, temu],
         "temu_filter_result": temu_filter,
@@ -995,7 +1127,7 @@ def run_dry_run() -> dict[str, Any]:
         ],
         "decisions": decisions,
         "dianxiaomi_queue": queue,
-        "business_conclusion": "P0 proves a SOUL + virtualized SKILL + MCP product skeleton, not a bare MCP.",
+        "business_conclusion": "P0 proves a decision-gated Koko value loop: source evidence is converted into pass/review/reject/blocked with user-scenario acceptance gates.",
     }
 
 
@@ -1015,11 +1147,27 @@ def render_report(result: dict[str, Any]) -> str:
         f"- Live network called: `{result['live_network_called']}`",
         f"- Live business actions executed: `{result['live_business_actions_executed']}`",
         f"- Product layers: `{', '.join(result['product_layers'])}`",
+        f"- Active acceptance scenarios: `{', '.join(item['scenario_id'] for item in result['active_acceptance_scenarios'])}`",
         "",
+        "## Active Acceptance Scenarios",
+        "",
+    ]
+    for scenario in result["active_acceptance_scenarios"]:
+        lines.append(
+            "- `{}`: `{}` criteria `{}`".format(
+                scenario["scenario_id"],
+                scenario.get("scenario_name") or "",
+                scenario["criterion_count"],
+            )
+        )
+    lines.extend(
+        [
+            "",
         "## Operating Summary",
         "",
         "### 推荐采集",
-    ]
+        ]
+    )
     if decisions_by_judgment["推荐采集"]:
         for decision in decisions_by_judgment["推荐采集"]:
             lines.append(f"- `{decision['source_product_id']}` score `{decision['score']}`: {'; '.join(decision['reasons'])}")
@@ -1090,6 +1238,29 @@ def render_report(result: dict[str, Any]) -> str:
         ]
     )
     for decision in result["decisions"]:
+        acceptance_gate_lines: list[str] = []
+        for scenario_id, gate_result in (decision.get("acceptance_gates") or {}).items():
+            summary = gate_result.get("summary") or {}
+            acceptance_gate_lines.append(
+                "- Acceptance gate `{}`: `{}` (pass `{}`, review `{}`, reject `{}`, blocked `{}`)".format(
+                    scenario_id,
+                    gate_result.get("status"),
+                    summary.get("pass_count", 0),
+                    summary.get("review_count", 0),
+                    summary.get("reject_count", 0),
+                    summary.get("blocked_count", 0),
+                )
+            )
+            for criterion_id, criterion_result in (gate_result.get("criteria") or {}).items():
+                if criterion_result.get("status") == "pass":
+                    continue
+                acceptance_gate_lines.append(
+                    "- Acceptance criterion `{}`: `{}` - {}".format(
+                        criterion_id,
+                        criterion_result.get("status"),
+                        criterion_result.get("reason", "no reason"),
+                    )
+                )
         lines.extend(
             [
                 "",
@@ -1105,6 +1276,7 @@ def render_report(result: dict[str, Any]) -> str:
                 f"- Exact gate confidence: `{decision['exact_same_product_gate']['confidence']}`",
                 f"- Exact gate decision effect: `{decision['exact_same_product_gate']['decision_effect']}`",
                 f"- Exact gate mismatches: {'; '.join(decision['exact_same_product_gate'].get('mismatch_reasons') or ['none'])}",
+                *acceptance_gate_lines,
                 f"- Visual gate: `{decision['visual_evidence']['visual_gate_status']}`",
                 f"- Contact sheet: `{decision['visual_evidence']['contact_sheet_path']}`",
                 f"- Visual mismatches: {'; '.join(decision['visual_evidence'].get('visual_mismatch_reasons') or ['none'])}",

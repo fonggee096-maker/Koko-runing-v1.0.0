@@ -10,10 +10,10 @@
 
 - 本次运营任务是什么；
 - Koko 使用了哪个选品模型和哪些排除条件；
-- 哪些商品建议采集；
+- 哪些商品建议采集，或为什么本轮没有建议采集项；
 - 哪些商品仅供趋势参考；
 - 哪些 1688 候选是假同款或不适合采集；
-- 哪个商品进入店小秘 dry-run queue；
+- 哪些 active acceptance scenario 决定了店小秘 dry-run queue；
 - 为什么推荐、为什么放弃、下一步需要确认什么。
 
 ## 交付文件
@@ -26,10 +26,11 @@
 
 ## 本次交付结论
 
-- 推荐采集：`amazon-run-v100-001`
+- 推荐采集：无
 - 仅供参考：`temu-run-v100-001`
-- 放弃：`1688-koko-run-v100-neg-pack`、`1688-koko-run-v100-neg-armband`、`673765443659`
-- 店小秘 dry-run queue：仅包含 `amazon-run-v100-001`
+- 放弃：`amazon-run-v100-001`、`1688-koko-run-v100-neg-pack`、`1688-koko-run-v100-neg-armband`、`673765443659`
+- 店小秘 dry-run queue：空
+- Active acceptance scenario：`user_test_20260613_high_threshold_selection`
 
 ## 交付边界
 

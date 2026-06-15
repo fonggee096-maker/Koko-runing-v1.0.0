@@ -17,6 +17,27 @@
   "live_business_actions_executed": false,
   "source_result_path": "out/koko_v100_value_loop_result.json",
   "source_report_path": "out/koko_v100_value_loop_report.md",
+  "active_acceptance_scenarios": [
+    {
+      "scenario_id": "user_test_20260613_high_threshold_selection",
+      "scenario_name": "2026-06-13 high-threshold functional product selection",
+      "criterion_count": 12,
+      "criterion_ids": [
+        "monthly_sales_600_3000",
+        "listed_within_90_days",
+        "functional_non_aesthetic_product",
+        "qualification_risk_exclusion",
+        "ip_logo_patent_visual_review",
+        "variant_count_le_3",
+        "fulfillment_fba_fbm_only",
+        "seller_count_ge_2",
+        "temu_competition_0_2",
+        "supplier_present",
+        "1688_exact_same_supplier",
+        "profit_opportunity"
+      ]
+    }
+  ],
   "user_facing_files": {
     "readme": "user-delivery-package/README.md",
     "delivery_report": "user-delivery-package/delivery_report.md",
@@ -42,18 +63,7 @@
     "out/contact_sheets/amazon-run-v100-001-673765443659_673765443659.svg",
     "out/contact_sheets/temu-run-v100-001_1688-koko-run-v100-001.svg"
   ],
-  "recommended_collection": [
-    {
-      "source_product_id": "amazon-run-v100-001",
-      "source_platform": "amazon",
-      "supplier_candidate_id": "1688-koko-run-v100-001",
-      "decision": "pass",
-      "operational_judgment": "推荐采集",
-      "user_action": "可进入店小秘 dry-run queue；live 前需用户确认授权、风控和采集策略。",
-      "queue_eligible": true,
-      "contact_sheet_path": "out/contact_sheets/amazon-run-v100-001_1688-koko-run-v100-001.svg"
-    }
-  ],
+  "recommended_collection": [],
   "reference_only": [
     {
       "source_product_id": "temu-run-v100-001",
@@ -68,6 +78,27 @@
     }
   ],
   "rejected": [
+    {
+      "source_product_id": "amazon-run-v100-001",
+      "source_platform": "amazon",
+      "supplier_candidate_id": "1688-koko-run-v100-001",
+      "decision": "reject",
+      "operational_judgment": "放弃",
+      "user_action": "不进入采集；基础同款和视觉证据通过，但 active acceptance scenario 未通过。",
+      "queue_eligible": false,
+      "acceptance_gate_summary": {
+        "status": "reject",
+        "reasons": [
+          "monthly_sales_600_3000: value is above maximum 3000",
+          "listed_within_90_days: age exceeds limit",
+          "functional_non_aesthetic_product: required text evidence not found",
+          "variant_count_le_3: required numeric evidence is missing",
+          "seller_count_ge_2: required numeric evidence is missing",
+          "temu_competition_0_2: required numeric evidence is missing"
+        ]
+      },
+      "contact_sheet_path": "out/contact_sheets/amazon-run-v100-001_1688-koko-run-v100-001.svg"
+    },
     {
       "source_product_id": "amazon-run-v100-001-1688-koko-run-v100-neg-pack",
       "source_platform": "amazon",
@@ -99,12 +130,10 @@
       "contact_sheet_path": "out/contact_sheets/amazon-run-v100-001-673765443659_673765443659.svg"
     }
   ],
-  "queue_source_ids": [
-    "amazon-run-v100-001"
-  ],
+  "queue_source_ids": [],
   "user_acceptance_status": {
     "user_task_visible": "pass",
-    "recommended_collection_visible": "pass",
+    "no_recommended_collection_reason_visible": "pass",
     "reference_only_visible": "pass",
     "reject_reasons_visible": "pass",
     "next_user_confirmation_visible": "pass",
@@ -114,7 +143,7 @@
     "no_live_network": "pass",
     "no_live_business_actions": "pass",
     "temu_not_in_queue": "pass",
-    "amazon_pass_only_in_queue": "pass",
+    "active_acceptance_gate_blocks_queue_when_not_pass": "pass",
     "negative_samples_rejected": "pass",
     "contact_sheets_indexed": "pass",
     "user_report_readable": "pass",

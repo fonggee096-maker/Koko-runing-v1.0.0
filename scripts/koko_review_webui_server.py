@@ -7,6 +7,7 @@ import argparse
 import json
 import mimetypes
 import subprocess
+import sys
 from datetime import datetime, timezone
 from html import escape
 from http import HTTPStatus
@@ -17,6 +18,10 @@ from urllib.parse import unquote, urlparse
 
 
 PACKAGE_DIR = Path(__file__).resolve().parents[1]
+if str(PACKAGE_DIR) not in sys.path:
+    sys.path.insert(0, str(PACKAGE_DIR))
+import koko_review_service as review_service
+
 WEBUI_DIR = PACKAGE_DIR / "webui"
 OUT_DIR = PACKAGE_DIR / "out"
 LIVE_RESULT_PATH = OUT_DIR / "koko_v100_live_value_loop_result.json"
@@ -25,6 +30,8 @@ CONFIRMED_RESULT_PATH = OUT_DIR / "koko_scene6_confirmed_live_result.json"
 APPROVAL_STATE_PATH = OUT_DIR / "koko_review_approval_state.json"
 SELECTED_QUEUE_PATH = OUT_DIR / "koko_review_selected_collection_queue.json"
 COLLECT_RESULT_PATH = OUT_DIR / "koko_review_collect_result.json"
+IMAGE_REVIEW_VERDICTS_PATH = OUT_DIR / "1688_manual_image_review_verdicts.json"
+COMPLIANCE_REVIEW_VERDICTS_PATH = OUT_DIR / "compliance_manual_review_verdicts.json"
 SCENE6_SCRIPT_PATH = PACKAGE_DIR / "scripts" / "koko_scene6_dianxiaomi_live.py"
 SCHEMA_VERSION = "koko_running.v1_0_0.review_workbench_state.v1"
 APPROVAL_SCHEMA_VERSION = "koko_running.v1_0_0.review_approval_state.v2"
@@ -51,6 +58,7 @@ USER_TEXT = {
     "review": "待复核",
     "waiting_user_confirmation": "等待用户确认",
     "blocked_user_confirmation_required": "等待用户确认",
+    "manual_verdicts_saved": "人工复核结论已保存",
 }
 
 
@@ -90,7 +98,13 @@ def money_label(value: Any, currency: str) -> str:
 
 def title_zh_summary(title: str, platform: str = "") -> str:
     normalized = title.lower()
-    if "weighted vest" in normalized:
+    if "garden hose nozzle" in normalized or "hose nozzle" in normalized or "water spray nozzle" in normalized:
+        product_type = "园艺浇灌水枪/水管喷嘴"
+    elif "garden hose holder" in normalized or "hose holder" in normalized or "hose guide" in normalized or "hose hanger" in normalized:
+        product_type = "园艺水管收纳/导向配件"
+    elif "garden hose" in normalized or "water hose" in normalized or "expandable hose" in normalized:
+        product_type = "园艺浇灌水管"
+    elif "weighted vest" in normalized:
         product_type = "负重训练背心"
     elif "waist trimmer" in normalized or "waist trainer" in normalized or "cincher" in normalized:
         product_type = "运动束腰/塑形腰带"
@@ -101,7 +115,7 @@ def title_zh_summary(title: str, platform: str = "") -> str:
     elif "running belt" in normalized:
         product_type = "跑步腰带"
     else:
-        product_type = "运动配件"
+        product_type = "功能型商品（待确认类目）"
     source = "Amazon" if platform == "amazon" else "Temu" if platform == "temu" else "来源平台"
     return f"{source} {product_type}，中文摘要由本地规则根据英文标题生成。"
 
@@ -195,10 +209,10 @@ def candidate_decision_explanation(row: dict[str, Any]) -> str:
     if row.get("source_platform") == "temu":
         return "Temu 只作为趋势参考，不采集、不发布。"
     if row.get("eligible"):
-        return "待用户确认：这是 1688 图片召回的同款候选之一，最终只采集用户勾选通过的候选。"
+        return "可确认采集：Koko 已判定 pass，且店小秘采集门禁已通过。"
     if row.get("decision") == "reject":
         return "已排除：Koko 当前证据不足或同款校验未通过，不会自动采集。"
-    return "待确认：候选仅代表召回结果，不代表已经采集。"
+    return "待人工复核：候选仅代表召回结果，未达到 pass 前不能进入店小秘采集队列。"
 
 
 def eligibility(row: dict[str, Any]) -> tuple[bool, str]:
@@ -206,8 +220,12 @@ def eligibility(row: dict[str, Any]) -> tuple[bool, str]:
         return False, "Temu 只用于趋势参考，不能进入采集队列。"
     if row.get("listing_policy") == "reference_only":
         return False, "reference_only 行不能采集。"
-    if row.get("decision") not in {"review_to_user_confirm", "pass"}:
-        return False, "Koko 判定不是 pass/review_to_user_confirm。"
+    if row.get("decision") != "pass":
+        return False, "Koko 判定不是 pass，不能进入采集队列。"
+    if row.get("collection_eligibility") != "eligible":
+        return False, "collection_eligibility 不是 eligible。"
+    if row.get("queue_eligible") is not True:
+        return False, "queue_eligible 不是 true。"
     if not row.get("product_url"):
         return False, "缺少 1688 product_url。"
     if row.get("publish_allowed") is True:
@@ -229,6 +247,15 @@ def row_review_for(row_id: str, approval_state: dict[str, Any]) -> dict[str, Any
     if row_id in set(approval_state.get("selected_ids") or []):
         return {"action": "approve", "reason": "", "note": "", "updated_at": str(approval_state.get("updated_at") or "")}
     return {"action": "review", "reason": "", "note": "", "updated_at": ""}
+
+
+def normalize_manual_verdict(value: Any) -> str:
+    normalized = str(value or "").strip().lower()
+    if normalized in {"approve", "approved", "pass", "passed", "yes", "true"}:
+        return "pass"
+    if normalized in {"reject", "rejected", "fail", "failed", "no", "false"}:
+        return "reject"
+    return "pending"
 
 
 def normalize_row(
@@ -511,6 +538,8 @@ def build_state() -> dict[str, Any]:
             "approval_state": rel(APPROVAL_STATE_PATH),
             "selected_queue": rel(SELECTED_QUEUE_PATH),
             "collect_result": rel(COLLECT_RESULT_PATH),
+            "image_review_verdicts": rel(IMAGE_REVIEW_VERDICTS_PATH),
+            "compliance_review_verdicts": rel(COMPLIANCE_REVIEW_VERDICTS_PATH),
             "source_result": rel(LIVE_RESULT_PATH),
             "source_queue": rel(SOURCE_QUEUE_PATH),
         },
@@ -721,6 +750,104 @@ def build_selected_queue(selected_ids: list[str], row_reviews: dict[str, Any] | 
     return queue
 
 
+def save_manual_verdicts(row_verdicts: dict[str, Any], reviewer: str = "webui") -> dict[str, Any]:
+    state = build_state()
+    rows_by_id = {str(row.get("id") or ""): row for row in state.get("rows") or []}
+    image_payload = read_json(
+        IMAGE_REVIEW_VERDICTS_PATH,
+        {
+            "schema_version": "koko_running.v1_0_0.manual_1688_image_review_verdicts.v1",
+            "generated_from": rel(LIVE_RESULT_PATH),
+            "verdicts": [],
+        },
+    )
+    compliance_payload = read_json(
+        COMPLIANCE_REVIEW_VERDICTS_PATH,
+        {
+            "schema_version": "koko_running.v1_0_0.compliance_manual_review_verdicts.v1",
+            "generated_from": rel(LIVE_RESULT_PATH),
+            "verdicts": [],
+        },
+    )
+    image_by_key = {
+        (str(item.get("source_product_id") or ""), str(item.get("supplier_candidate_id") or "")): dict(item)
+        for item in image_payload.get("verdicts") or []
+    }
+    compliance_by_source = {
+        str(item.get("source_product_id") or ""): dict(item)
+        for item in compliance_payload.get("verdicts") or []
+    }
+    updated_at = now_iso()
+    saved_image_count = 0
+    saved_compliance_count = 0
+    ignored_ids: list[str] = []
+
+    for row_id, raw in row_verdicts.items():
+        row = rows_by_id.get(str(row_id))
+        if not row or row.get("source_platform") != "amazon":
+            ignored_ids.append(str(row_id))
+            continue
+        verdict = raw if isinstance(raw, dict) else {"action": raw}
+        same_product = normalize_manual_verdict(
+            verdict.get("same_product_verdict") or verdict.get("image_verdict") or verdict.get("action")
+        )
+        compliance = normalize_manual_verdict(
+            verdict.get("compliance_verdict") or verdict.get("compliance") or verdict.get("action")
+        )
+        note = str(verdict.get("note") or verdict.get("reason") or "")[:500]
+        source_id = str(row.get("source_product_id") or "")
+        supplier_id = str(row.get("supplier_candidate_id") or "")
+        evidence_path = rel(row.get("contact_sheet_url", "").removeprefix("/artifact/") if row.get("contact_sheet_url") else "")
+
+        if supplier_id and same_product != "pending":
+            key = (source_id, supplier_id)
+            current = image_by_key.get(key, {})
+            image_by_key[key] = {
+                **current,
+                "source_product_id": source_id,
+                "supplier_candidate_id": supplier_id,
+                "verdict": same_product,
+                "evidence_path": current.get("evidence_path") or evidence_path,
+                "reviewer": str(reviewer or "webui")[:80],
+                "reviewed_at": updated_at,
+                "note": note,
+            }
+            saved_image_count += 1
+
+        if compliance != "pending":
+            current = compliance_by_source.get(source_id, {})
+            compliance_by_source[source_id] = {
+                **current,
+                "source_product_id": source_id,
+                "brand_logo": compliance,
+                "patent_design": compliance,
+                "eu_qualification": compliance,
+                "restricted_category": compliance,
+                "evidence_path": current.get("evidence_path") or evidence_path,
+                "reviewer": str(reviewer or "webui")[:80],
+                "reviewed_at": updated_at,
+                "note": note,
+            }
+            saved_compliance_count += 1
+
+    image_payload["verdicts"] = sorted(image_by_key.values(), key=lambda item: (str(item.get("source_product_id") or ""), str(item.get("supplier_candidate_id") or "")))
+    compliance_payload["verdicts"] = sorted(compliance_by_source.values(), key=lambda item: str(item.get("source_product_id") or ""))
+    write_json(IMAGE_REVIEW_VERDICTS_PATH, image_payload)
+    write_json(COMPLIANCE_REVIEW_VERDICTS_PATH, compliance_payload)
+    return {
+        "status": "manual_verdicts_saved",
+        "status_label": user_text("manual_verdicts_saved"),
+        "saved_image_verdict_count": saved_image_count,
+        "saved_compliance_verdict_count": saved_compliance_count,
+        "ignored_ids": ignored_ids,
+        "image_verdicts_path": rel(IMAGE_REVIEW_VERDICTS_PATH),
+        "compliance_verdicts_path": rel(COMPLIANCE_REVIEW_VERDICTS_PATH),
+        "next_step": "Run koko_v100_live_value_loop.py --replay-manual-review-only to recompute pass/review/reject and collection gate.",
+        "publish_attempted": False,
+        "collection_attempted": False,
+    }
+
+
 def run_collect(selected_ids: list[str], live: bool = False, row_reviews: dict[str, Any] | None = None) -> dict[str, Any]:
     queue = build_selected_queue(selected_ids, row_reviews=row_reviews)
     command = [
@@ -751,6 +878,55 @@ def run_collect(selected_ids: list[str], live: bool = False, row_reviews: dict[s
     )
     write_json(COLLECT_RESULT_PATH, result)
     return result
+
+
+def _sync_review_service_paths() -> None:
+    review_service.PACKAGE_DIR = PACKAGE_DIR
+    review_service.WEBUI_DIR = WEBUI_DIR
+    review_service.OUT_DIR = OUT_DIR
+    review_service.LIVE_RESULT_PATH = LIVE_RESULT_PATH
+    review_service.SOURCE_QUEUE_PATH = SOURCE_QUEUE_PATH
+    review_service.CONFIRMED_RESULT_PATH = CONFIRMED_RESULT_PATH
+    review_service.APPROVAL_STATE_PATH = APPROVAL_STATE_PATH
+    review_service.SELECTED_QUEUE_PATH = SELECTED_QUEUE_PATH
+    review_service.COLLECT_RESULT_PATH = COLLECT_RESULT_PATH
+    review_service.IMAGE_REVIEW_VERDICTS_PATH = IMAGE_REVIEW_VERDICTS_PATH
+    review_service.COMPLIANCE_REVIEW_VERDICTS_PATH = COMPLIANCE_REVIEW_VERDICTS_PATH
+    review_service.SCENE6_SCRIPT_PATH = SCENE6_SCRIPT_PATH
+
+
+def _service_call(name: str, *args: Any, **kwargs: Any) -> Any:
+    _sync_review_service_paths()
+    return getattr(review_service, name)(*args, **kwargs)
+
+
+def build_state() -> dict[str, Any]:
+    return _service_call("build_state")
+
+
+def normalize_row(
+    decision: dict[str, Any],
+    queue_row: dict[str, Any] | None,
+    approval_state: dict[str, Any],
+    source_row: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    return _service_call("normalize_row", decision, queue_row, approval_state, source_row)
+
+
+def eligibility(row: dict[str, Any]) -> tuple[bool, str]:
+    return _service_call("eligibility", row)
+
+
+def save_manual_verdicts(row_verdicts: dict[str, Any], reviewer: str = "webui") -> dict[str, Any]:
+    return _service_call("save_manual_verdicts", row_verdicts, reviewer=reviewer)
+
+
+def build_selected_queue(selected_ids: list[str], row_reviews: dict[str, Any] | None = None) -> dict[str, Any]:
+    return _service_call("build_selected_queue", selected_ids, row_reviews=row_reviews)
+
+
+def run_collect(selected_ids: list[str], live: bool = False, row_reviews: dict[str, Any] | None = None) -> dict[str, Any]:
+    return _service_call("run_collect", selected_ids, live=live, row_reviews=row_reviews)
 
 
 class ReviewHandler(SimpleHTTPRequestHandler):
@@ -821,8 +997,14 @@ class ReviewHandler(SimpleHTTPRequestHandler):
             row_reviews = body.get("row_reviews") or {}
             if not isinstance(row_reviews, dict):
                 raise ValueError("row_reviews must be an object")
+            row_verdicts = body.get("row_verdicts") or {}
+            if not isinstance(row_verdicts, dict):
+                raise ValueError("row_verdicts must be an object")
             if parsed.path == "/api/approve":
                 self.send_json(save_approval([str(item) for item in selected_ids], row_reviews=row_reviews))
+                return
+            if parsed.path == "/api/manual-verdicts":
+                self.send_json(save_manual_verdicts(row_verdicts, reviewer=str(body.get("reviewer") or "webui")))
                 return
             if parsed.path == "/api/collect":
                 live = bool(body.get("live")) and self.allow_live_collect
